@@ -543,3 +543,30 @@ switch the live cart to 1500 points and 3.0 m voxels. With the bump, `main`
 passes `crop_box_filter_measurement_range_param_path`,
 `voxel_grid_downsample_filter_param_path` and
 `random_downsample_filter_param_path` from a copy of the files above.
+
+### Pointer moved to 93c316d (2026-12-06)
+
+Five cuda_ndt commits, each matching Autoware's NDT: line search off
+(6a8712f; our NDT file has no key for it, so it follows), align only the
+newest scan and drop the rest (c27ec63), publish `debug/loaded_pointcloud_map`
+only with `publish_loaded_map` (3425307), the align service waits for the map
+and its target (3f9d8bd), rebuild the target only when the loaded tiles
+changed (93c316d).
+
+Ming-Da clockwise replay, 2.1.0, board init, half rate on the shared
+workstation (GPU at 96 % for other users), two runs per build:
+
+| run | poses | NVTL median | p5 | min | min 10-scan median | scans < 2.1 | iterations | exe ms median / p95 |
+|---|---|---|---|---|---|---|---|---|
+| 0bd0cc0, run 1 | 1241 | 2.408 | 1.652 | 1.605 | 1.609 | 361 | 4.10 | 18.9 / 48.8 |
+| 0bd0cc0, run 2 | 1263 | 2.458 | 2.309 | 1.671 | 2.265 | 1 | 1.98 | 15.6 / 28.4 |
+| 93c316d, run 1 | 1287 | 2.455 | 2.312 | 2.248 | 2.265 | 0 | 1.91 | 14.9 / 28.5 |
+| 93c316d, run 2 | 1268 | 2.457 | 2.309 | 2.248 | 2.264 | 0 | 1.98 | 16.5 / 28.7 |
+| step 8 reference | 1300 | 2.455 | 2.312 | 2.248 | 2.265 | – | 1.95 | – |
+
+0bd0cc0's first run started from a stale board seed and sat about 2.76 m off
+for part of the bag (the failure section 4 of the validation note saw on
+this host); its second run tracked but published one pose 2.76 m off. Both
+93c316d runs match the reference, and agree with each other to 0.05 cm p95
+(0.78 cm max). Two runs per build cannot prove the new code removed the
+stale-seed case, but it did not show it, and is never worse here.
