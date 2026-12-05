@@ -536,6 +536,11 @@ The cart's tuning moved to the golf cart side, so nothing changes at runtime:
   matchers should share one budget is open: the Ming-Da gate 2.1 was derived
   on cuda_ndt's input, so unifying needs the gate re-derived.
 
+**Done on `main` 2026-12-06 (43a585e), pointer 93c316d.** It passes the
+cart's input files from its own copy, as below; the 1.5.0 Ming-Da replay
+was the same before and after (0.09 cm p95, NVTL median 2.455 / 2.454).
+What was written before that:
+
 **`main` (1.5.0) must not bump the cuda_ndt_matcher pointer as it is.**
 Its launch layer starts cuda_ndt through the submodule's
 `cuda_localization.launch.xml` without passing input files, so a bump would
