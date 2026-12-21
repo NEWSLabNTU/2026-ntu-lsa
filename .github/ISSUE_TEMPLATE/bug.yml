@@ -1,0 +1,22 @@
+name: Bug or defect
+description: Something behaves wrongly, or a configuration is wrong
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens
+      description: What you saw, what you expected, and the impact on driving or development.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: How to see it
+      description: Commands, log lines, topic rates, bag name, file and line. Say which machine and which commit.
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: Suggested fix

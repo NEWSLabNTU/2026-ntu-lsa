@@ -1,11 +1,43 @@
 # Contributing to 2026 Golf Cart
 
+## Pushing changes
+
+Push to `main`. There is no merge queue and no required pull request; open one
+when you want a review. GitHub enforces three rules on `main`: linear history
+(no merge commits), no force-push, no deletion. So:
+
+```bash
+git pull --rebase
+just build && just test        # what your change touches, at least
+git push
+```
+
+Put larger or risky work (a new Autoware release, anything that must not reach
+the cart half done) on a branch, rebase it onto `main` when it is ready, then
+fast-forward `main`.
+
+## Plans and problems are GitHub issues
+
+What to do and what is broken live in
+[issues](https://github.com/NEWSLabNTU/2026-ntu-lsa/issues), not in files.
+The repository keeps what stays true: design and principles (`docs/design/`),
+operating guides, and the measurements behind a design (`docs/research/`).
+
+- **Tracking issue** (`tracking`): one per phase or larger effort. The goal, the
+  state today, and the open work as a checklist. Tick a line when it is done;
+  turn it into its own issue when someone takes it or it needs discussion.
+- **Bug** (`bug`) or **known limitation** (`limitation`): one per defect.
+- **Task** (`task`): one piece of work with a clear result.
+- Add one `area:` label. Assign yourself when you start; add `blocked` when you
+  are waiting for something, and say for what.
+- A commit that finishes an issue says `Closes #N` in its body, which closes the
+  issue when it reaches `main`; one that only relates to it says `Refs #N`.
+- Put a result that explains a design (a measurement, a rejected option) in the
+  design or research doc, and link it from the issue.
+
+This repository is public: no passwords, accounts or personal data in issues.
+
 ## Branching Convention
-
-### Main Repository
-
-- **`main`** — stable, integration-ready code. PRs go here.
-- **`allen`**, **`darren`** — personal working branches for each team member.
 
 ### Submodule Repositories: one line per what the source follows
 
@@ -22,9 +54,8 @@ project moves to another Autoware release (`versions.yaml`).
 | Standalone | `main`, semver tags if a version is needed | libraries and tools shared with other projects |
 
 `golfcart_launch` (in this repository, not a submodule) is the glue: anything
-that names an Autoware launch file, config package or path lives there, on
-the superproject's per-version branch (`main` is the default version,
-`autoware-2.1.0` the next). A submodule that has to reach such a path takes it
+that names an Autoware launch file, config package or path lives there or in
+the config packages beside it. A submodule that has to reach such a path takes it
 as a launch argument with a default, so it keeps one source.
 
 Superseded branch names are frozen, never deleted: no new commits, but
@@ -81,7 +112,6 @@ Types: `feat`, `fix`, `chore`, `docs`, `refactor`, `test`, `style`
 
 Examples:
 - `feat: add check-sensors justfile recipe`
-- `chore: update .gitmodules to golfcart_runtime`
 - `fix: correct imu topic name in record_outdoor.sh`
 
 ---
@@ -124,7 +154,7 @@ just checkout
 git submodule update --remote
 
 # After changing a submodule: push it FIRST, then the parent pointer
-git -C src/sensor_kit/golfcart_sensor_kit_launch push origin HEAD:main
+git -C src/sensor_kit/golfcart_sensor_kit_launch push origin HEAD:2026-golf
 git add src/sensor_kit/golfcart_sensor_kit_launch
 git commit -m "chore: update golfcart_sensor_kit_launch submodule"
 ```

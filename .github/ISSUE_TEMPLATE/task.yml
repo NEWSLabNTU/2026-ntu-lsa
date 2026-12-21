@@ -1,0 +1,22 @@
+name: Task
+description: A piece of work with a clear result
+labels: [task]
+body:
+  - type: textarea
+    id: result
+    attributes:
+      label: Result
+      description: What exists when this is done.
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: How to tell it is done
+    validations:
+      required: true
+  - type: input
+    id: parent
+    attributes:
+      label: Tracking issue
+      placeholder: "#N, if it belongs to one"
