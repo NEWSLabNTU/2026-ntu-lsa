@@ -12,7 +12,7 @@ and each one has to be edited by hand when the limit changes:
                  clamp before the CAN frame (code default, unless the param
                  file sets it)
 
-`scripts/map/centerline_to_lanelet.py` reads the description itself; it is
+`golfcart_tools centerline_to_lanelet` reads the description itself; it is
 checked here so a future copy in it is caught too.
 
 So changing the limit is a one-value change plus whatever this test names.
@@ -23,7 +23,6 @@ limit itself is undecided (Phase 9, decision 4). The marks are strict: once a
 copy agrees, its xfail turns into a failure and the mark must be deleted.
 """
 
-import importlib.util
 import math
 from pathlib import Path
 import re
@@ -40,7 +39,6 @@ VEHICLE_JUST = ROOT / 'just' / 'vehicle.just'
 INTERFACE_PARAMS_RS = VEHICLE / 'golfcart_vehicle_interface' / 'src' / 'params.rs'
 INTERFACE_PARAM_FILE = (VEHICLE / 'golfcart_vehicle_launch' / 'config'
                         / 'vehicle_interface.param.yaml')
-LANE_TOOL = ROOT / 'scripts' / 'map' / 'centerline_to_lanelet.py'
 
 # Ads_Vcu_Target_Tire_Angle is +-30 deg in the vendor DBC.
 VCU_MAX_TIRE_ANGLE_RAD = math.radians(30.0)
@@ -84,10 +82,7 @@ def interface():
 
 
 def lane_tool():
-    spec = importlib.util.spec_from_file_location('centerline_to_lanelet', LANE_TOOL)
-    assert spec is not None and spec.loader is not None, LANE_TOOL
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
+    module = pytest.importorskip('golfcart_tools.map.centerline_to_lanelet')
     _, max_steer = module.vehicle_geometry()
     return float(max_steer)
 

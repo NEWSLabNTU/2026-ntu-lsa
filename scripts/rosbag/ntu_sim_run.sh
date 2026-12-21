@@ -162,13 +162,13 @@ wait_for 120 "NDT input cloud" has_data /localization/util/downsample/pointcloud
 # is_activated_ is written only by that trigger service, so nothing turns it back
 # on later. Meanwhile the EKF dead-reckons on IMU and velocity: kinematic_state
 # keeps publishing at 40 Hz and the vehicle drives across the map, while NDT
-# contributes nothing. See scripts/localization/check_ndt_activated.py.
+# contributes nothing. See golfcart_tools check_ndt_activated.
 say "5/5  seeding NDT from the captured pose"
 seeded=0
 for attempt in 1 2 3; do
-    python3 "${REPO_ROOT}/scripts/localization/set_initial_pose.py" "${SET_NAME}" \
+    python3 -m golfcart_tools.localization.set_initial_pose "${SET_NAME}" \
         || die "initialization request failed"
-    if python3 "${REPO_ROOT}/scripts/localization/check_ndt_activated.py" --timeout 20; then
+    if python3 -m golfcart_tools.localization.check_ndt_activated --timeout 20; then
         seeded=1
         break
     fi

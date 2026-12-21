@@ -33,7 +33,7 @@
 -->
 <launch>
   <arg name="map_path" default="/home/aeon/Downloads/2026-04_ntu_map/merged"
-       description="merged r01 + r02 NTU map; see scripts/map/merge_maps.py"/>
+       description="merged r01 + r02 NTU map; see golfcart_tools merge_maps"/>
   <arg name="vehicle_id" default="default"/>
   <arg name="rviz" default="true"/>
   <arg name="launch_perception" default="false"/>

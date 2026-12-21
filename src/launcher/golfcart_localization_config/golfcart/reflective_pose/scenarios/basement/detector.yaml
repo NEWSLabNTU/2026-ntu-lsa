@@ -55,7 +55,7 @@ detector:
   # Phase 8 L6: a detection seeds localization only from the zone L10
   # measured, each judged on its own range, bearing (board centre from
   # base_link, 0 ahead) and aspect (sensor seen from the board, 0 on its
-  # normal), as scripts/localization/board_range_report.py defines them.
+  # normal), as golfcart_tools board_range_report defines them.
   # Deskewed over both 2026-09-24 loop bags, the board inside this zone was
   # detected in every batch from 3 to 18 m; above 35 deg of aspect, 46 % at
   # 9-12 m and none from 15 m. What it is for: a reflector at Ming-Da

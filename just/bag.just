@@ -154,4 +154,4 @@ fetch-orin ARGS="":
 
 # Report corner sigma, detection geometry and coverage from a recorded bag.
 report-aruco BAG:
-    python3 ./scripts/analysis/aruco_bag_report.py {{BAG}}
+    ros2 run golfcart_tools aruco_bag_report {{BAG}}

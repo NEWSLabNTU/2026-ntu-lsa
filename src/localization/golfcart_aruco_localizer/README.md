@@ -137,7 +137,7 @@ Whole stack against synthetic detections — no map, no simulator, runs in secon
 
 ```bash
 ros2 launch golfcart_launch sim_smoke.launch.xml pattern:=circle
-python3 scripts/check/aruco_smoke_test.py          # 6 graded scenarios
+ros2 run golfcart_tools aruco_smoke_test          # 6 graded scenarios
 ```
 
 Watch it:

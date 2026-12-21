@@ -121,7 +121,7 @@ def main(argv=None) -> int:
         return fail(f'initialize: {err}')
     say(f'localization initialized at ({sx:.1f}, {sy:.1f}, {args.start[2]:.0f} deg)')
 
-    from route_subscriber import wait_for_route_subscriber
+    from golfcart_tools.localization.route_subscriber import wait_for_route_subscriber
     err = wait_for_route_subscriber(node, args.route_subscriber_timeout, say=say)
     if err:
         return fail(err)

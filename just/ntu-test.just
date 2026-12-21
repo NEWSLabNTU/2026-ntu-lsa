@@ -63,11 +63,11 @@ pause:
 
 # 5. Re-apply a captured initial pose so an NTU replay starts unattended.
 init SET="CSIE-1":
-    python3 ./scripts/localization/set_initial_pose.py {{SET}}
+    ros2 run golfcart_tools set_initial_pose {{SET}}
 
 # Capture the current converged pose for a set, after placing one in RViz.
 capture SET="CSIE-1":
-    python3 ./scripts/localization/capture_initial_pose.py {{SET}}
+    ros2 run golfcart_tools capture_initial_pose {{SET}}
 
 # Audit the two signals the EKF prior is built from -- IMU and VelocityReport --
 # for coordinates (REP-103 axes, gravity sign, gyro sign), scale (integrated
@@ -75,7 +75,7 @@ capture SET="CSIE-1":
 # (rate, gaps, stationary bias and noise).
 # Check IMU and VelocityReport: coordinates, scale and quality
 check-inputs ARGS="":
-    python3 ./scripts/localization/check_imu_velocity.py {{ARGS}}
+    ros2 run golfcart_tools check_imu_velocity {{ARGS}}
 
 # Record NDT's internal signals against bag time and plot them: NVTL, transform
 # probability, iteration count, init->result distance, exe time, speed and yaw
@@ -83,18 +83,18 @@ check-inputs ARGS="":
 # walks off the map. Writes <out>.csv, <out>.png and <out>_path.png.
 # Plot NDT internals over time (NVTL, iterations, init->result, speed)
 timeseries ARGS="":
-    python3 ./scripts/localization/ndt_timeseries.py {{ARGS}}
+    ros2 run golfcart_tools ndt_timeseries {{ARGS}}
 
 # Measure how well the live scan actually sits on the map (nearest-neighbour
 # residual), independently of NDT's own score. Answers "did it converge" and
 # "is tracking holding" separately, by splitting stationary from moving frames.
 # Score scan-to-map alignment: residual of the live scan against the map
 align ARGS="":
-    python3 ./scripts/localization/ndt_alignment_report.py {{ARGS}}
+    ros2 run golfcart_tools ndt_alignment_report {{ARGS}}
 
 # Score a running NDT replay on pose quality (scatter, yaw step), not on NVTL.
 report ARGS="":
-    python3 ./scripts/localization/ndt_quality_report.py {{ARGS}}
+    ros2 run golfcart_tools ndt_quality_report {{ARGS}}
 
 # Stop the replay stack, the player and RViz.
 down:

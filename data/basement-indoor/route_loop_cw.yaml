@@ -11,7 +11,7 @@
 # board spot westward. Corners were driven at about 3.3 to 4.1 m radius.
 #
 # Rebuild the lanelet with:
-#   python3 scripts/map/centerline_to_lanelet.py data/basement-indoor/route_loop_cw.yaml \
+#   ros2 run golfcart_tools centerline_to_lanelet data/basement-indoor/route_loop_cw.yaml \
 #       --map-dir data/basement-indoor --smoothing 0 --write
 - [11.754, -5.049]
 - [11.224, -5.004]

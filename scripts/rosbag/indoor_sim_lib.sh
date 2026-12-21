@@ -30,8 +30,7 @@ has_node()    { ros2 node list 2>/dev/null | grep -qx "$1"; }
 # while the player logged "Resuming play." and published for 80 s. The helper
 # subscribes directly, BEST_EFFORT, which is how sensor topics are published.
 has_data() {
-    local repo_root="${SIM_REPO_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"
-    timeout 40 python3 "${repo_root}/scripts/rosbag/wait_for_message.py" \
+    timeout 40 python3 -m golfcart_tools.rosbag.wait_for_message \
         "$1" --timeout 30 --quiet >/dev/null 2>&1
 }
 

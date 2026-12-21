@@ -76,7 +76,7 @@
 # selected with lanelet2_map_file:=lanelet2_map_loop.osm. Not --write, which
 # would overwrite the straight lane:
 #
-#   python3 scripts/map/centerline_to_lanelet.py data/mingda-basement/route_loop_cw.yaml \
+#   ros2 run golfcart_tools centerline_to_lanelet data/mingda-basement/route_loop_cw.yaml \
 #       --map-dir data/mingda-basement --width 2.5 --ele 0.0 --speed-limit 7 --smoothing 0 \
 #       > data/mingda-basement/lanelet2_map_loop.osm
 #

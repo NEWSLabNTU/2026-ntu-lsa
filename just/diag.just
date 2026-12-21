@@ -16,7 +16,7 @@ default:
 
 # What can be faulted: every leaf name in the RUNNING graph
 list:
-    ./scripts/check/diag_inject.py --list
+    ros2 run golfcart_tools diag_inject --list
 
 # QoS of every graph topic, and whether a late joiner can read the structure
 qos:
@@ -48,11 +48,11 @@ strip-test:
 
 # Force one diagnostic leaf to a level. ARGS: 'NAME=LEVEL' [extra flags]
 inject SPEC *ARGS:
-    ./scripts/check/diag_inject.py -f '{{SPEC}}' {{ARGS}}
+    ros2 run golfcart_tools diag_inject -f '{{SPEC}}' {{ARGS}}
 
 # For watching a whole fault-and-recover cycle through the monitor page, or
 # feeding an MRM timeline. Same SPEC format as `inject`.
 
 # Fault at t+5s, recover at t+20s, exit at t+30s. ARGS: 'NAME=LEVEL'
 inject-cycle SPEC:
-    ./scripts/check/diag_inject.py -f '{{SPEC}}' --at 5 --clear-at 20 --stop-at 30
+    ros2 run golfcart_tools diag_inject -f '{{SPEC}}' --at 5 --clear-at 20 --stop-at 30

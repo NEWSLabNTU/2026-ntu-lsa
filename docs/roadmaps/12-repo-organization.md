@@ -85,16 +85,15 @@ Scripts referenced only from a guide or roadmap procedure (the CAN sweeps,
 Check: the resolve comparison above, `audit_launch`, the golfcart_launch
 tests, `just build --clean`.
 
-### P3. Tools into packages
+### P3. Tools into a package
 
-`scripts/` keeps repository infrastructure only: `env.sh`,
-`autoware_version.sh`, `_env_guard.sh`, `colcon_ignore.sh`, `launch/`,
-`multi_machine/`, `rmw/`, `zenoh/`, `recording/`, `hardware/`, `doctor.sh`.
-The ROS-facing tools move into an ament_python package, `src/tools/golfcart_tools`
-(entry points instead of path calls), by family: `map/`, `rosbag/`,
-`localization/`, `analysis/`, `profiling/`, `check/` (diag), `testing/`,
-`can/`. Recipes call the installed entry points. Their tests move with them
-and run under `colcon test`. One family per commit.
+The Python tools that need ROS or the workspace are `src/tools/golfcart_tools`
+(25 `ros2 run` entry points: map, localization, rosbag, diagnostics); its README
+lists them. `scripts/` keeps what orchestrates a stack or must work without a
+build: env, launch, multi_machine, rmw, recording, hardware, can, checks, the
+replay shell scripts, the simulation and drive tests, and the restricted_fov
+study kit. `shift_map_coordinates.py` (paths hardcoded to one machine) and
+`_mrm_fake_inputs.py` (a fixture for a script that is gone) were removed.
 
 ### P4. Documentation
 
@@ -137,4 +136,6 @@ checks none dangle.
   simulators) have identical nodes, parameters, remaps and topics. Not
   resolvable on the workstation: `host:=orin` and `sensor_only`, which need
   `zed_wrapper`.
-- P3, P4, P5: open
+- P3: done 2026-12-21. Every entry point starts; the tools' tests give the same
+  results as before the move.
+- P4, P5: open

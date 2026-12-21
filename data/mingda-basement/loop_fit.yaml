@@ -1,6 +1,6 @@
 # How route_loop_cw.yaml was refitted on 2026-10-23: the FIT.yaml of
 #
-#   python3 scripts/map/fit_lane_corridor.py refine obstacles.npz ROUTE.yaml \
+#   ros2 run golfcart_tools fit_lane_corridor refine obstacles.npz ROUTE.yaml \
 #       data/mingda-basement/loop_fit.yaml OUT.yaml --slow-below 2.0
 #
 # with obstacles.npz from obstacle_edits.yaml beside this file and ROUTE.yaml

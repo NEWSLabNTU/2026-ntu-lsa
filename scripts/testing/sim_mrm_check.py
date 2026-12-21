@@ -285,7 +285,7 @@ def main(argv=None) -> int:
     if err:
         return finish(1, f'initialize: {err}')
 
-    from route_subscriber import wait_for_route_subscriber
+    from golfcart_tools.localization.route_subscriber import wait_for_route_subscriber
     err = wait_for_route_subscriber(node, args.route_subscriber_timeout, say=say)
     if err:
         return finish(1, err)

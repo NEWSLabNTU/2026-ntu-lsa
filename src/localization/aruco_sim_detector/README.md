@@ -62,8 +62,8 @@ The whole localization stack against it — this is the useful one:
 
 ```bash
 ros2 launch golfcart_launch sim_smoke.launch.xml pattern:=corridor
-python3 scripts/check/aruco_smoke_test.py            # 6 graded scenarios
-python3 scripts/check/aruco_smoke_test.py --list
+ros2 run golfcart_tools aruco_smoke_test            # 6 graded scenarios
+ros2 run golfcart_tools aruco_smoke_test --list
 ```
 
 ## What it cannot tell you

@@ -1,6 +1,6 @@
 # Obstacle grid for fitting lanes on the Ming-Da basement map: grid parameters
 # and the hand edits to the point cloud, in this directory's map frame. Read by
-# scripts/map/obstacle_grid.py (its docstring has the format); the grid it
+# golfcart_tools obstacle_grid (its docstring has the format); the grid it
 # makes is what route_loop_cw.yaml was fitted against on 2026-10-23.
 #
 # The cloud is the FULL SLAM cloud, data/basement-indoor/pointcloud_map.pcd
@@ -8,7 +8,7 @@
 # this frame by the two board anchors. pointcloud_map.pcd here is the same
 # scan downsampled to 0.30 m, too thin for min_points 3 in 0.1 m cells:
 #
-#   python3 scripts/map/obstacle_grid.py data/basement-indoor/pointcloud_map.pcd \
+#   ros2 run golfcart_tools obstacle_grid data/basement-indoor/pointcloud_map.pcd \
 #       data/mingda-basement/obstacle_edits.yaml -o obstacles.npz \
 #       --from-anchor data/basement-indoor/board_anchor.yaml \
 #       --to-anchor data/mingda-basement/board_anchor.yaml

@@ -30,24 +30,24 @@ default:
 
 # Seed localization from a captured spot. Park on the spot first.
 init MAP SPOT:
-    python3 ./scripts/localization/set_initial_pose.py --map {{MAP}} {{SPOT}}
+    ros2 run golfcart_tools set_initial_pose --map {{MAP}} {{SPOT}}
 
 # Save the current converged pose as a spot on MAP
 capture MAP SPOT:
-    python3 ./scripts/localization/capture_initial_pose.py --map {{MAP}} {{SPOT}}
+    ros2 run golfcart_tools capture_initial_pose --map {{MAP}} {{SPOT}}
 
 # Record the start and goal you click in RViz as SPOT on MAP (Ctrl-C when done)
 listen MAP SPOT:
-    python3 ./scripts/localization/listen_pose.py --map {{MAP}} {{SPOT}}
+    ros2 run golfcart_tools listen_pose --map {{MAP}} {{SPOT}}
 
 # Set the route to SPOT's saved goal (localization already initialized)
 goal MAP SPOT:
-    python3 ./scripts/localization/set_goal_pose.py --map {{MAP}} {{SPOT}}
+    ros2 run golfcart_tools set_goal_pose --map {{MAP}} {{SPOT}}
 
 # Initial pose, then route to the goal, both from SPOT. Does not engage.
 go MAP SPOT:
-    python3 ./scripts/localization/set_initial_pose.py --map {{MAP}} {{SPOT}}
-    python3 ./scripts/localization/set_goal_pose.py --map {{MAP}} {{SPOT}}
+    ros2 run golfcart_tools set_initial_pose --map {{MAP}} {{SPOT}}
+    ros2 run golfcart_tools set_goal_pose --map {{MAP}} {{SPOT}}
 
 # Seed localization from the reflective board again: cart stopped, board in view.
 # Re-arms board_pose_initializer (one initialization per launch otherwise).

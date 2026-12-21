@@ -63,7 +63,7 @@ is no obstacle detection.** The driver is the obstacle detector.
 Then:
 
 1. Drive the cart manually until the board is in view and stop. The detector
-   seeds `/localization/initialize`; `scripts/localization/check_ndt_activated.py`
+   seeds `/localization/initialize`; `golfcart_tools check_ndt_activated`
    reports when NDT is tracking.
 2. In RViz on the master, confirm the scan overlays the map.
 3. Before the first route, check that the lane departure checker is listening

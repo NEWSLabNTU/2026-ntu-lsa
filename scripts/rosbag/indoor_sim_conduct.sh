@@ -44,7 +44,7 @@ if [ "${INDOOR_SIM_MAP_WAIT:-on}" = off ]; then
     warn "(INDOOR_SIM_MAP_WAIT=off: resuming before the map is up)"
 else
     wait_for 180 "the point cloud map on /map/pointcloud_map" \
-        python3 "${REPO_ROOT}/scripts/rosbag/wait_for_message.py" /map/pointcloud_map \
+        python3 -m golfcart_tools.rosbag.wait_for_message /map/pointcloud_map \
             --latched --timeout 5 --quiet \
         || die "no point cloud map; see ${STACK_LOG}"
     wait_for 30 "the scan matcher's target" sim_matcher_has_map \

@@ -9,7 +9,7 @@
   publishes on the same topics the real ones do, so nothing downstream can
   tell the difference.
 
-  Runs in seconds. Evaluate with scripts/check/aruco_smoke_test.py.
+  Runs in seconds. Evaluate with golfcart_tools aruco_smoke_test.
 -->
 <launch>
   <arg name="pattern" default="straight"

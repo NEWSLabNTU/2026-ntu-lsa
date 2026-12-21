@@ -1469,10 +1469,10 @@ to agents alike.
 
 ### Maps you can regenerate
 - The Ming-Da loop lanelets come from `data/mingda-basement/route_loop_cw.yaml` through
-  `scripts/map/centerline_to_lanelet.py`. Per route point: `width`, `speed_limit` (km/h)
+  `golfcart_tools centerline_to_lanelet`. Per route point: `width`, `speed_limit` (km/h)
   and `turn` (left|right|straight|none, written as `turn_direction` so Autoware blinks
   before the lanelet); both hold until the next point that sets them. Rebuild:
-  `python3 scripts/map/centerline_to_lanelet.py data/mingda-basement/route_loop_cw.yaml
+  `ros2 run golfcart_tools centerline_to_lanelet data/mingda-basement/route_loop_cw.yaml
   --map-dir data/mingda-basement --width 2.5 --ele 0.0 --speed-limit 5 --smoothing 0
   > data/mingda-basement/lanelet2_map_loop.osm`, then
   `python3 scripts/testing/sim_loop_drive.py --check-only` and `pytest scripts/map`.
