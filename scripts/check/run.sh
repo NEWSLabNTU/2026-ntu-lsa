@@ -412,8 +412,7 @@ echo -e "  Camera: $( $camera_ok  && echo -e "${GREEN}yes${NC}" || echo -e "${YE
 echo ""
 
 source "${GOLFCART_INSTALL_DIR}/local_setup.bash"
-cd "$script_dir"
-ros2 launch sensors.launch.xml \
+ros2 launch golfcart_launch sensor_check.launch.xml \
     "launch_lidar:=$lidar_ok" \
     "launch_gnss:=$gnss_ok" \
     "launch_camera:=$camera_ok"

@@ -39,6 +39,16 @@ monitors from here, and its own copy of the NDT preprocessing files.
 3. Run the test (`just test`), which fails on any file or key upstream added
    or removed, and on an override whose upstream value moved.
 
-Golf-cart-only localization configs (the ArUco boards, the reflective board,
-rig_localization, the localization presets) are not part of Autoware's tree
-and stay in `golfcart_launch/config/localization/`.
+## `golfcart/`: ours alone
+
+Localization configs with no counterpart in Autoware's tree. They sit beside
+`config/`, never in it, so `config/` stays a mirror and the upgrade steps above
+can copy over it.
+
+| Path | Holds |
+|---|---|
+| `golfcart/preset/` | localization presets (`localization_preset:=`) |
+| `golfcart/aruco/` | the ArUco detector and localizer |
+| `golfcart/reflective_pose/` | the reflective board: detector, initializer, per-site `scenarios/` |
+| `golfcart/rigloc/` | rig_localization |
+| `golfcart/cuda_ndt/` | cuda_ndt's input chain (point budget, voxel, crop) |

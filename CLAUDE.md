@@ -580,7 +580,7 @@ Golf Cart uses a **preset system** (following Autoware's pattern) to manage comp
 **Preset files** are YAML launch files that define launch arguments:
 
 ```yaml
-# config/perception/preset/lidar_only_preset.yaml
+# golfcart_perception_config/config/preset/lidar_only_preset.yaml
 launch:
   - arg:
       name: perception_mode
@@ -600,7 +600,7 @@ launch:
     default: "lidar_only"
 
 - include:
-    file: "$(find-pkg-share golfcart_launch)/config/perception/preset/$(var perception_preset)_preset.yaml"
+    file: "$(find-pkg-share golfcart_perception_config)/config/preset/$(var perception_preset)_preset.yaml"
 ```
 
 **Benefits**:
@@ -618,23 +618,23 @@ launch:
 
 #### Available Presets
 
-**Perception** (`config/perception/preset/`):
+**Perception** (`golfcart_perception_config/config/preset/`):
 - `lidar_only` - LiDAR only, no camera features (default)
 - `camera_lidar_fusion` - Camera + LiDAR with traffic light recognition
 - `minimal` - Minimal features for development/debugging
 
-**Localization** (`config/localization/preset/`):
+**Localization** (`golfcart_localization_config/golfcart/preset/`):
 - `default` - Gyro odometry twist estimation (default)
 - `eagleye` - GNSS-based odometry (requires GNSS)
 
-**Planning** (`config/planning/preset/`, `planning_preset:=`):
+**Planning** (`golfcart_planning_config/config/preset/`, `planning_preset:=`):
 - `default` - stock autoware_launch (default)
 - `slow_indoor` - the 1 m/s cart on indoor lanelets: no avoidance, lane change,
   crosswalk, traffic-light or intersection modules; no reversing manoeuvres
   (start/goal planner back-out and freespace off); 3.5 m stop margins;
   `max_vel` 2.5. The drive arg files and `just sim planning @sim-basement` use it. Unlike
   upstream's planning presets it can change parameter files, through our copy
-  of `tier4_planning_component.launch.xml`; `test_planning_preset.py` pins both.
+  of `component_planning.launch.xml`; `test_planning_preset.py` pins both.
 
 See `config/{perception,localization}/preset/README.md` for detailed documentation.
 
@@ -729,9 +729,9 @@ run that isolates it. See
 `camera_model`, `capture_profile`, `imu_source`, `gnss_receiver`, `use_ntrip`
 and `pointcloud_backend` are declared in `golfcart.launch.yaml` with real
 defaults and passed by name all the way to the sensor kit, through our own copy
-`golfcart_launch/launch/components/tier4_sensing_component.launch.xml`. The
-installed Autoware pair (`tier4_sensing_component.launch.xml` and
-`tier4_sensing_launch/sensing.launch.xml`) forwards four arguments and drops the
+`golfcart_launch/launch/components/component_sensing.launch.xml`. The
+installed Autoware pair (`component_sensing.launch.xml` and
+`autoware_sensing_launch`) forwards four arguments and drops the
 rest; until 2026-11 that forced these through the environment (`CAMERA_MODEL`,
 `IMU_SOURCE`, `GNSS_RECEIVER`, `USE_NTRIP`, `POINTCLOUD_BACKEND`, and
 `config/sensors.conf`), so a forgotten export silently picked a different
@@ -852,7 +852,7 @@ instead of on a fix; the default starts neither board node. The two nodes come
 up as `/localization/board_detector` and `/localization/board_pose_initializer`,
 included from `golfcart_autoware.launch.xml` directly so their config reaches
 them as arguments. Config lives in
-`golfcart_launch/config/localization/reflective_pose/`: `board_detector.param.yaml`
+`golfcart_localization_config/golfcart/reflective_pose/`: `board_detector.param.yaml`
 (vehicle wiring: frames, `accumulate_scans`, the motion-guard twist topic) and
 `board_pose_initializer.param.yaml` (handoff policy) are per vehicle;
 `scenarios/<name>/detector.yaml` (board, gates, covariance) is per site, and

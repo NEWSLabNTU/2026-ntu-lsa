@@ -56,7 +56,7 @@ the *remote* shell, since this machine's `$HOME` is the wrong answer.
 Not here. `sensors.conf` is gone. `camera_model`, `imu_source`, `gnss_receiver`,
 `use_ntrip`, `pointcloud_backend` and `capture_profile` are ordinary launch
 arguments of `golfcart.launch.yaml`, with real defaults, and reach the sensor kit
-by name through golfcart_launch's own copy of `tier4_sensing_component.launch.xml`
+by name through golfcart_launch's own copy of `component_sensing.launch.xml`
 (the installed one dropped them, which is why they used to travel as environment
 variables, and why a forgotten export silently picked a different sensor):
 

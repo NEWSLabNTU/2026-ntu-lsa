@@ -12,7 +12,7 @@
 # explicit `name:=value` still wins. Anything not named here falls through to
 # upstream's default preset, included at the end. The six parameter files
 # are copies of upstream's with the changed values marked; see
-# config/planning/slow_indoor/ and test/test_planning_preset.py.
+# golfcart_planning_config/config/slow_indoor/ and test/test_planning_preset.py.
 #
 # Not for outdoors: crosswalk and traffic-light handling are off.
 launch:
@@ -73,30 +73,30 @@ launch:
       name: launch_no_stopping_area_module
       default: "false"
 
-  # Parameter files, read by our copy of tier4_planning_component.launch.xml.
+  # Parameter files, read by our copy of component_planning.launch.xml.
   - arg:
       name: golfcart_common_param_path
-      default: "$(find-pkg-share golfcart_launch)/config/planning/slow_indoor/common.param.yaml"
+      default: "$(find-pkg-share golfcart_planning_config)/config/slow_indoor/common.param.yaml"
   - arg:
       name: golfcart_obstacle_stop_param_path
-      default: "$(find-pkg-share golfcart_launch)/config/planning/slow_indoor/obstacle_stop.param.yaml"
+      default: "$(find-pkg-share golfcart_planning_config)/config/slow_indoor/obstacle_stop.param.yaml"
   - arg:
       name: golfcart_road_user_stop_param_path
-      default: "$(find-pkg-share golfcart_launch)/config/planning/slow_indoor/road_user_stop.param.yaml"
+      default: "$(find-pkg-share golfcart_planning_config)/config/slow_indoor/road_user_stop.param.yaml"
   - arg:
       name: golfcart_drivable_area_expansion_param_path
-      default: "$(find-pkg-share golfcart_launch)/config/planning/slow_indoor/drivable_area_expansion.param.yaml"
+      default: "$(find-pkg-share golfcart_planning_config)/config/slow_indoor/drivable_area_expansion.param.yaml"
   # No reversing manoeuvres: start_planner's backward search and freespace
   # pull-out, goal_planner's backward arc and freespace parking are off. Every
   # loop leg starts from a stop with a new route, and the cart has no rear
   # obstacle detection and an unchecked reverse speed sign (Phase 8, L5).
   - arg:
       name: golfcart_start_planner_param_path
-      default: "$(find-pkg-share golfcart_launch)/config/planning/slow_indoor/start_planner.param.yaml"
+      default: "$(find-pkg-share golfcart_planning_config)/config/slow_indoor/start_planner.param.yaml"
   - arg:
       name: golfcart_goal_planner_param_path
-      default: "$(find-pkg-share golfcart_launch)/config/planning/slow_indoor/goal_planner.param.yaml"
+      default: "$(find-pkg-share golfcart_planning_config)/config/slow_indoor/goal_planner.param.yaml"
 
   # Everything else: upstream's default preset.
   - include:
-      file: "$(find-pkg-share golfcart_launch)/config/planning/preset/default_preset.yaml"
+      file: "$(find-pkg-share golfcart_planning_config)/config/preset/default_preset.yaml"

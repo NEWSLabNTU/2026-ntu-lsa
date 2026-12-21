@@ -9,8 +9,7 @@
   <arg name="launch_gnss"   default="false"/>
   <arg name="launch_camera" default="false"/>
 
-  <!-- Capture this launch file's directory before any <include> shifts $(dirname). -->
-  <arg name="rviz_config" default="$(dirname)/sensors.rviz"/>
+  <arg name="rviz_config" default="$(find-pkg-share golfcart_launch)/rviz/sensor_check.rviz"/>
 
   <!-- ── RViz ────────────────────────────────────────────────────────────── -->
   <node pkg="rviz2" exec="rviz2" name="rviz2_sensors" args="-d $(var rviz_config)"/>
@@ -49,7 +48,7 @@
     The kit's launch file, not a copy of its nodes. This file used to carry its
     own three camera nodes and drifted: it still remapped a raw image topic that
     had not existed since the pipeline went JPEG. Pushing "sensing" here is what
-    tier4_sensing_component does above sensing.launch.xml, so the topics come out
+    component_sensing does above sensing.launch.xml, so the topics come out
     at /sensing/camera/<cam>/..., exactly as in the full stack.
   -->
   <arg name="capture_profile" default="nvv4l2camerasrc"

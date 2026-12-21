@@ -26,7 +26,7 @@
 -->
 <launch>
   <arg name="reflective_pose_scenario" default="basement"
-       description="scenarios/NAME/detector.yaml under config/localization/reflective_pose"/>
+       description="scenarios/NAME/detector.yaml under golfcart_localization_config/golfcart/reflective_pose"/>
   <arg name="vehicle_model" default="golfcart_vehicle"/>
   <arg name="sensor_model" default="golfcart_sensor_kit"/>
   <arg name="rviz" default="true"/>
@@ -39,7 +39,7 @@
   <set_parameter name="use_sim_time" value="$(var use_sim_time)"/>
 
   <let name="reflective_pose_config_path"
-       value="$(find-pkg-share golfcart_launch)/config/localization/reflective_pose"/>
+       value="$(find-pkg-share golfcart_localization_config)/golfcart/reflective_pose"/>
 
   <!-- base_link to velodyne from the vehicle and sensor kit calibration, the same
        tree the stack publishes, not indoor-test's hand-typed fake-tf. -->

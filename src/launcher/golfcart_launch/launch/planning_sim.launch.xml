@@ -5,7 +5,7 @@
   autoware_launch's planning_simulator.launch.xml, unchanged, with its planning
   component swapped for ours: launch_planning is set false before the include,
   which autoware.launch.xml's own default does not override, and our copy of
-  tier4_planning_component is included beside it with planning_preset. Upstream
+  component_planning is included beside it with planning_preset. Upstream
   cannot be told to do this from outside: its planning_module_preset names a
   file inside autoware_launch, and every parameter file path in its planning
   component is fixed.
@@ -17,7 +17,7 @@
   <arg name="lanelet2_map_file" default="lanelet2_map.osm"/>
   <arg name="vehicle_model" default="golfcart_vehicle"/>
   <arg name="sensor_model" default="golfcart_sensor_kit"/>
-  <arg name="planning_preset" default="default" description="file in golfcart_launch/config/planning/preset/: default, slow_indoor"/>
+  <arg name="planning_preset" default="default" description="file in golfcart_planning_config/config/preset/: default, slow_indoor"/>
   <arg name="rviz" default="true"/>
 
   <let name="launch_planning" value="false"/>
@@ -31,7 +31,7 @@
 
   <!-- What autoware.launch.xml's planning group does, with our component. -->
   <group>
-    <include file="$(find-pkg-share golfcart_launch)/launch/components/tier4_planning_component.launch.xml">
+    <include file="$(find-pkg-share golfcart_launch)/launch/components/component_planning.launch.xml">
       <arg name="module_preset" value="$(var planning_preset)"/>
       <arg name="enable_all_modules_auto_mode" value="false"/>
       <arg name="is_simulation" value="true"/>

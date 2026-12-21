@@ -1,6 +1,6 @@
 # Stock Autoware planning: adds nothing.
 #
-# Exists because our tier4_planning_component.launch.xml resolves
+# Exists because our component_planning.launch.xml resolves
 # module_preset here, and "default" must keep meaning what it means upstream.
 # Upstream's planning.launch.xml (2.1.0) includes
 # autoware_planning_config/config/preset/default_preset.yaml itself, after

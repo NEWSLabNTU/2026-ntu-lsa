@@ -25,7 +25,7 @@ when `use_traffic_light_recognition` is true). So:
   detects anything CenterPoint has no class for. `use_lidar_rule_detector:=false`
   still drops it.
 
-The two copies are `launch/components/tier4_perception_component.launch.xml`
+The two copies are `launch/components/component_perception.launch.xml`
 (of `component_perception`) and `launch/components/perception/object_recognition_lidar.launch.xml`.
 The rest of this file describes 1.5.0.
 
@@ -48,7 +48,7 @@ Default preset for Golf Cart. Uses only LiDAR for perception.
 (multi-channel merger) reads only CenterPoint's validated objects, so the
 clustering detector Autoware also starts was computed and discarded. Upstream
 has no switch for it; `use_lidar_rule_detector` exists only in our copies of the
-perception launch (`launch/components/tier4_perception_component.launch.xml`,
+perception launch (`launch/components/component_perception.launch.xml`,
 `launch/components/perception/`), which `test_perception_copies.py` holds to
 upstream. Consequence: only CenterPoint's classes (car, truck, bus, bicycle,
 motorcycle, pedestrian) become objects. A box or a trolley in the aisle is not

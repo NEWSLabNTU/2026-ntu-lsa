@@ -123,11 +123,11 @@ launch:
     description: "Autoware model/artifact directory. Must be WRITABLE: TensorRT caches .engine files here."
 
 - include:
-    file: "$(find-pkg-share golfcart_launch)/config/perception/preset/$(var perception_preset)_preset.yaml"
+    file: "$(find-pkg-share golfcart_perception_config)/config/preset/$(var perception_preset)_preset.yaml"
 
 # Include localization preset (defines twist_source)
 - include:
-    file: "$(find-pkg-share golfcart_launch)/config/localization/preset/$(var localization_preset)_preset.yaml"
+    file: "$(find-pkg-share golfcart_localization_config)/golfcart/preset/$(var localization_preset)_preset.yaml"
 
 # Logging simulation specific parameters
 - arg:

@@ -81,7 +81,7 @@ stopped running.
 ### Parameters
 
 Full set with rationale in
-[`golfcart_launch/config/localization/aruco_detector.param.yaml`](../../launcher/golfcart_launch/config/localization/aruco_detector.param.yaml).
+[`golfcart_localization_config/golfcart/aruco/aruco_detector.param.yaml`](../../launcher/golfcart_localization_config/golfcart/aruco/aruco_detector.param.yaml).
 
 The config and launch files live in `golfcart_launch`, not here. This package
 is built with `ament_cargo`, which installs the compiled binary and nothing

@@ -34,9 +34,10 @@ import pytest
 import yaml
 
 PKG = Path(__file__).parents[1]
-COPY = PKG / 'launch' / 'components' / 'tier4_planning_component.launch.xml'
-PRESETS = PKG / 'config' / 'planning' / 'preset'
-SLOW = PKG / 'config' / 'planning' / 'slow_indoor'
+COPY = PKG / 'launch' / 'components' / 'component_planning.launch.xml'
+CONFIG = PKG.parent / 'golfcart_planning_config' / 'config'
+PRESETS = CONFIG / 'preset'
+SLOW = CONFIG / 'slow_indoor'
 
 UPSTREAM_PLANNING_LAUNCH = 'launch/planning.launch.xml'
 UPSTREAM_PRESET = 'config/preset/default_preset.yaml'
@@ -192,13 +193,13 @@ def test_slow_indoor_switch_names_exist_upstream():
 def test_slow_indoor_ends_with_the_default_preset():
     entries = yaml.safe_load((PRESETS / 'slow_indoor_preset.yaml').read_text())['launch']
     assert entries[-1] == {'include': {
-        'file': '$(find-pkg-share golfcart_launch)/config/planning/preset/default_preset.yaml'}}
+        'file': '$(find-pkg-share golfcart_planning_config)/config/preset/default_preset.yaml'}}
 
 
 def test_slow_indoor_path_args_name_its_copies():
     args = _preset_args(PRESETS / 'slow_indoor_preset.yaml')
     for arg, filename in PATH_ARGS.items():
-        assert args[arg] == ('$(find-pkg-share golfcart_launch)/config/planning/'
+        assert args[arg] == ('$(find-pkg-share golfcart_planning_config)/config/'
                              'slow_indoor/' + filename)
         assert (SLOW / filename).is_file()
     assert sorted(p.name for p in SLOW.iterdir()) == sorted(PATH_ARGS.values())

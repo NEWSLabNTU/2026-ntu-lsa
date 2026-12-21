@@ -52,7 +52,7 @@ while [ $# -gt 0 ]; do
     shift
 done
 
-CONFIG="${REPO_ROOT}/src/launcher/golfcart_launch/config/localization/reflective_pose/scenarios/${SCENARIO}/falcon_map.yaml"
+CONFIG="${REPO_ROOT}/src/launcher/golfcart_localization_config/golfcart/reflective_pose/scenarios/${SCENARIO}/falcon_map.yaml"
 [ -f "$CONFIG" ] || { echo "no offline detector file for scenario '${SCENARIO}': ${CONFIG}" >&2; exit 2; }
 
 if [ -z "$CLOUD" ]; then

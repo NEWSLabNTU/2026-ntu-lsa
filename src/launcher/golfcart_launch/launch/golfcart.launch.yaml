@@ -92,7 +92,7 @@ launch:
 # the environment.
 #
 # They reach the sensor kit by name, through golfcart_autoware.launch.xml and our
-# own copy of tier4_sensing_component.launch.xml. Until that copy existed the
+# own copy of component_sensing.launch.xml. Until that copy existed the
 # installed Autoware sensing files dropped them, and the sensor kit read
 # CAMERA_MODEL / IMU_SOURCE / GNSS_RECEIVER / USE_NTRIP / POINTCLOUD_BACKEND from
 # the environment (config/sensors.conf) instead - so a shell that forgot an
@@ -246,7 +246,7 @@ launch:
 
 # Include localization preset (defines twist_source)
 - include:
-    file: "$(find-pkg-share golfcart_launch)/config/localization/preset/$(var localization_preset)_preset.yaml"
+    file: "$(find-pkg-share golfcart_localization_config)/golfcart/preset/$(var localization_preset)_preset.yaml"
 
 # pose_source is a METHOD selector, not an accelerator switch, and is
 # deliberately NOT derived from use_cuda.
@@ -308,7 +308,7 @@ launch:
     default: "gnss"
     description: "What seeds /localization/initialize: gnss | board | none"
 
-# Directory under config/localization/reflective_pose/scenarios/; its
+# Directory under golfcart_localization_config/golfcart/reflective_pose/scenarios/; its
 # detector.yaml is what the board detector looks for. Same shape as
 # perception_preset. Ignored unless pose_initializer:=board.
 - arg:
@@ -344,11 +344,11 @@ launch:
     default: "lanelet2_map.osm"
     description: "Lanelet2 file in map_path. Example: lanelet2_map_file:=lanelet2_map_loop.osm"
 
-# Planning preset (Phase 8, M3), a file in config/planning/preset/. "default" is
+# Planning preset (Phase 8, M3), a file in golfcart_planning_config/config/preset/. "default" is
 # stock autoware_launch; "slow_indoor" is the 1 m/s cart on indoor lanelets:
 # no avoidance, no lane change, no crosswalk/traffic-light/intersection modules,
 # 2.0 m obstacle stop margins, 1.5 m/s planning ceiling. Read by our copy of
-# tier4_planning_component.launch.xml, see the preset file for the reasons.
+# component_planning.launch.xml, see the preset file for the reasons.
 - arg:
     name: planning_preset
     default: "default"
@@ -412,7 +412,7 @@ launch:
 
 # Include perception preset (defines perception_mode, use_traffic_light_recognition, etc.)
 - include:
-    file: "$(find-pkg-share golfcart_launch)/config/perception/preset/$(var perception_preset)_preset.yaml"
+    file: "$(find-pkg-share golfcart_perception_config)/config/preset/$(var perception_preset)_preset.yaml"
 
 - include:
     file: "$(find-pkg-share golfcart_launch)/launch/golfcart_autoware.launch.xml"

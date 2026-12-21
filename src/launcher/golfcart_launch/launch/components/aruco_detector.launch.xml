@@ -15,7 +15,7 @@
   <arg name="image_topic"/>
   <arg name="camera_info_topic"/>
   <arg name="param_file"
-       default="$(find-pkg-share golfcart_launch)/config/localization/aruco_detector.param.yaml"/>
+       default="$(find-pkg-share golfcart_localization_config)/golfcart/aruco/aruco_detector.param.yaml"/>
   <arg name="debug_overlay" default="false"/>
   <arg name="image_transport" default="compressed"
        description="raw or compressed, spelled as image_transport spells it"/>

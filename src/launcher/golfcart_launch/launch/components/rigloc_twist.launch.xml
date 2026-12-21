@@ -6,7 +6,7 @@
   NDT stays the pose source; this replaces gyro_odometer only.
 
   One file, two callers:
-    - tier4_localization_component.launch.xml, under host:=all (one machine:
+    - component_localization.launch.xml, under host:=all (one machine:
       the vehicle description is already on /tf_static);
     - golfcart.launch.yaml on the orin under host:=orin, with
       vehicle_description:=true. The localizer runs there, beside the ZED, the
@@ -22,7 +22,7 @@
 -->
 <launch>
   <arg name="rigloc_param_file"
-       default="$(find-pkg-share golfcart_launch)/config/localization/rigloc/rigloc.param.yaml"
+       default="$(find-pkg-share golfcart_localization_config)/golfcart/rigloc/rigloc.param.yaml"
        description="overlay on rigloc_launch's rigloc.param.yaml"/>
   <arg name="rigloc_out_dir" default="" description="the localizer's run logs; empty: none"/>
   <arg name="vehicle_description" default="false"

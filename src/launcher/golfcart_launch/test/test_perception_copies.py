@@ -32,7 +32,7 @@ LAUNCH = Path(__file__).parents[1] / 'launch' / 'components'
 
 COPIES = [
     ('autoware_launch', 'launch/components/component_perception.launch.xml',
-     LAUNCH / 'tier4_perception_component.launch.xml'),
+     LAUNCH / 'component_perception.launch.xml'),
     ('autoware_perception_launch',
      'launch/object_recognition/object_recognition_lidar.launch.xml',
      LAUNCH / 'perception' / 'object_recognition_lidar.launch.xml'),
@@ -87,7 +87,7 @@ def test_rule_detector_switch_gates_the_detector_filter_and_channel():
 
 
 def test_component_hands_the_switch_to_our_copy():
-    text = (LAUNCH / 'tier4_perception_component.launch.xml').read_text()
+    text = (LAUNCH / 'component_perception.launch.xml').read_text()
     assert ('find-pkg-share golfcart_launch)/launch/components/perception/'
             'object_recognition_lidar.launch.xml') in text
     assert '<arg name="use_lidar_rule_detector" value="$(var use_lidar_rule_detector)"/>' in text

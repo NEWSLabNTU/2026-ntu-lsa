@@ -1,25 +1,21 @@
 # Golf Cart Launch Package
 
-This package provides the main launch system for Golf Cart, including launch files and Autoware configuration files with Golf Cart-specific customizations.
+This package provides the main launch system for Golf Cart, the launch files and the system and vehicle configuration. Component parameters are in the config packages beside it.
 
 ## Package Structure
 
 ```
 golfcart_launch/
-├── launch/             # Launch files for Golf Cart system
-│   ├── golfcart.launch.yaml          # Main entry point
-│   ├── sensing.launch.xml           # Sensor suite configuration
-│   ├── localization.launch.xml      # Localization (NDT, EKF, Isaac SLAM)
-│   ├── planning.launch.xml          # Path and motion planning
-│   └── ...
-├── config/             # Autoware configuration files
-│   ├── localization/   # ArUco, reflective board, rigloc, presets
-│   ├── system/         # Diagnostics, MRM configuration
-│   ├── planning/       # Planning parameters
-│   ├── perception/     # Perception parameters
-│   └── ...
-├── rviz/              # RViz configuration files
-└── golfcart_launch/    # Python package (if needed)
+├── launch/
+│   ├── golfcart.launch.yaml            # main entry point (just launch / just up)
+│   ├── golfcart_autoware.launch.xml    # the Autoware stack it brings up
+│   ├── planning_sim, logging_simulation, *_logging_sim, sensor_only, ...
+│   ├── components/component_<name>.launch.xml   # our copies of 2.1.0's components
+│   └── localization/                   # the ndt and cuda_ndt pipelines
+├── config/{system,vehicle}/            # diagnostics, monitors; command converter
+├── rviz/
+├── scripts/                            # nodes this package ships
+└── test/
 ```
 
 ## Configuration Files Source
@@ -30,7 +26,11 @@ Date copied: 2025-12-28
 
 ## Configuration Customizations
 
-All configuration files are in the `config/` directory. Below are Golf Cart-specific modifications from the Autoware defaults.
+As in Autoware 2.1.0, component parameters are in their own packages beside
+this one: [golfcart_localization_config](../golfcart_localization_config/README.md),
+[golfcart_planning_config](../golfcart_planning_config/README.md) and
+[golfcart_perception_config](../golfcart_perception_config/README.md). `config/`
+here keeps only `system/` and `vehicle/`, which `autoware_launch` keeps too. Below are Golf Cart-specific modifications from the Autoware defaults.
 
 ### Localization
 
@@ -40,9 +40,10 @@ initializer, yabloc, eagleye, ...) are not here: they are the
 package, a whole copy of Autoware 2.1.0's `autoware_localization_config` with
 our changes marked, passed to upstream as `localization_config_pkg`.
 
-`config/localization/` keeps only what is ours alone: the ArUco detector and
-localizer, the reflective board (`reflective_pose/`), rig_localization
-(`rigloc/`) and the localization presets (`preset/`).
+Its `golfcart/` directory holds what is ours alone: the ArUco detector and
+localizer (`aruco/`), the reflective board (`reflective_pose/`),
+rig_localization (`rigloc/`), cuda_ndt's input chain (`cuda_ndt/`) and the
+localization presets (`preset/`).
 
 ### System Diagnostics & MRM (config/system/)
 

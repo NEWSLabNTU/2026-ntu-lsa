@@ -59,7 +59,7 @@ OWNED = [
     "src/launcher/golfcart_launch/launch/*.launch.yaml",
     "src/localization/aruco_sim_detector/launch/*.xml",
     "src/sensor_kit/golfcart_sensor_kit_launch/golfcart_sensor_kit_launch/launch/*.xml",
-    "src/vehicle/control_test/launch/*.xml",
+    "src/tools/control_test/launch/*.xml",
     "src/vehicle/golfcart_vehicle_launch/golfcart_vehicle_launch/launch/*.xml",
 ]
 

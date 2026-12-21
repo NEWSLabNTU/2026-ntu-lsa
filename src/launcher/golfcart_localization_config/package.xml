@@ -6,7 +6,8 @@
   <description>
     The golf cart's localization parameters, as a whole copy of Autoware 2.1.0's
     autoware_localization_config tree. Passed as localization_config_pkg, it
-    replaces every localization parameter file at once.
+    replaces every localization parameter file at once. golfcart/ beside it
+    holds the localization configs Autoware has no counterpart for.
   </description>
   <maintainer email="jerry73204@gmail.com">aeon</maintainer>
   <license>Apache License 2.0</license>

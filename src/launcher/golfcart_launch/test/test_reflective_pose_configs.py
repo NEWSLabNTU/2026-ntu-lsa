@@ -20,9 +20,9 @@ load_config = pytest.importorskip('reflective_pose_core.config').load_config
 
 
 SCENARIO_ROOT = (
-    Path(__file__).parents[1]
-    / 'config'
-    / 'localization'
+    Path(__file__).parents[2]
+    / 'golfcart_localization_config'
+    / 'golfcart'
     / 'reflective_pose'
     / 'scenarios'
 )
@@ -78,7 +78,8 @@ def test_board_policy_takes_the_ad_api_initialize_entry_point():
     default_adapi's server to, or a request with a pose goes nowhere.
     """
     policy = _policy('board_pose_initializer.param.yaml')
-    launch = (POLICY_ROOT.parents[2] / 'launch' / 'golfcart_autoware.launch.xml').read_text()
+    package = Path(__file__).parents[1]
+    launch = (package / 'launch' / 'golfcart_autoware.launch.xml').read_text()
 
     assert policy['adapi_initialize_service'] == '/api/localization/initialize'
     assert policy['adapi_board_timeout'] > policy['stopped_for']

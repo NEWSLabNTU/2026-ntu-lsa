@@ -699,7 +699,7 @@ fi
 # Sensor selection is NOT here. camera_model, imu_source, gnss_receiver,
 # use_ntrip, pointcloud_backend and capture_profile are launch arguments of
 # golfcart.launch.yaml with real defaults, passed to the sensor kit by name
-# (golfcart_launch's own tier4_sensing_component copy). config/sensors.conf and
+# (golfcart_launch's own component_sensing copy). config/sensors.conf and
 # the IMU_SOURCE / CAMERA_MODEL / GNSS_RECEIVER exports it fed are gone: a
 # forgotten export silently picked a different sensor.
 

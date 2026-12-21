@@ -1,7 +1,7 @@
 # rig_localization's twist estimator on the golf cart (twist_source:=rigloc).
 #
 # An overlay on rigloc_launch's config/rigloc.param.yaml (every parameter, documented, at the
-# node's default): only what this vehicle changes. tier4_localization_component.launch.xml loads
+# node's default): only what this vehicle changes. component_localization.launch.xml loads
 # it through rigloc_launch's rigloc.launch.xml, under /localization/twist_estimator
 # (components/rigloc_twist.launch.xml).
 /**:

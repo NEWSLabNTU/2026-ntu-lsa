@@ -8,7 +8,7 @@
 > this design (one recipe, `can=`, `converter=`) stands.
 
 **Status**: Design approved (2026-08-12)
-**Scope**: `justfile`, `src/vehicle/golfcart_vehicle_launch/`, `src/vehicle/control_test/`,
+**Scope**: `justfile`, `src/vehicle/golfcart_vehicle_launch/`, `src/tools/control_test/`,
 `src/vehicle/external/autoware_manual_control` (submodule)
 **Phase doc**: [../roadmaps/2-vehicle-interface-standalone-refactor.md](../roadmaps/2-vehicle-interface-standalone-refactor.md)
 

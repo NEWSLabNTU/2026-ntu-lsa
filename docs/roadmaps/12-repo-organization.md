@@ -68,18 +68,19 @@ Scripts referenced only from a guide or roadmap procedure (the CAN sweeps,
 
 ### P2. Launch and config split, 2.1.0 style
 
-- Rename `launch/components/tier4_<name>_component.launch.xml` to
-  `component_<name>.launch.xml` (2.1.0's names), with every include updated.
-- New `golfcart_planning_config`: `config/planning/slow_indoor/` and
-  `config/planning/preset/`.
-- New `golfcart_perception_config`: `config/perception/preset/`.
-- `golfcart_localization_config` gains `config/localization/{preset,
-  reflective_pose,rigloc,cuda_ndt}/` and the aruco parameters.
+- `launch/components/tier4_<name>_component.launch.xml` became
+  `component_<name>.launch.xml` for sensing, localization, perception and
+  planning. `tier4_system_component` keeps its name: 2.1.0 still ships it so.
+- New `golfcart_planning_config` (`config/preset/`, `config/slow_indoor/`) and
+  `golfcart_perception_config` (`config/preset/`).
+- `golfcart_localization_config` gained `golfcart/{preset,aruco,
+  reflective_pose,rigloc,cuda_ndt}/`. Beside `config/`, not in it: `config/`
+  is an exact mirror of `autoware_localization_config`, which its test pins.
 - `golfcart_launch` keeps `launch/`, `rviz/`, `scripts/`, `test/` and
   `config/{system,vehicle}`, as `autoware_launch` keeps `system` and `vehicle`.
-- `scripts/check/sensors.launch.xml` and its RViz configs move into
-  `golfcart_launch`.
-- `vehicle/control_test` moves to `src/tools/control_test`.
+- `scripts/check/sensors.{launch.xml,rviz}` are `golfcart_launch`'s
+  `sensor_check.launch.xml` and `sensor_check.rviz`; `velodyne.rviz` is gone.
+- `src/vehicle/control_test` is `src/tools/control_test`.
 
 Check: the resolve comparison above, `audit_launch`, the golfcart_launch
 tests, `just build --clean`.
@@ -129,4 +130,11 @@ checks none dangle.
 
 ## Status
 
-- P1: done (this commit)
+- P1: done 2026-12-21 (64b3bab)
+- P2: done 2026-12-21. `play_launch resolve` before and after, moved files
+  compared by content: 11 configurations (Ming-Da loop, NTU r01, basement,
+  perception on, `pose_source:=ndt`, three planning simulators, three logging
+  simulators) have identical nodes, parameters, remaps and topics. Not
+  resolvable on the workstation: `host:=orin` and `sensor_only`, which need
+  `zed_wrapper`.
+- P3, P4, P5: open

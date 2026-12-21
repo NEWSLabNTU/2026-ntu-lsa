@@ -2,7 +2,7 @@
 """Publish a startup planning speed limit, latched (Phase 8, S4).
 
 Autoware's planning maximum (`max_vel`, 4.17 m/s) lives in autoware_launch's
-common.param.yaml, which tier4_planning_component passes as a fixed include
+common.param.yaml, which component_planning passes as a fixed include
 value, so no launch argument reaches it. The supported runtime lever is
 `/planning/scenario_planning/max_velocity_default`: the external velocity limit
 selector subscribes to it transient_local, depth 1, and keeps the latest.

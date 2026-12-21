@@ -146,7 +146,7 @@ NORMAL → EMERGENCY → RECOVERY → NORMAL
 ```
 
 **To implement:**
-1. Copy file to `src/launcher/golfcart_launch/config/localization/`
+1. Copy file to `src/launcher/golfcart_localization_config/golfcart/`
 2. Update launch file to override default config
 3. Re-enable `/autoware/localization/accuracy` in diagnostics
 

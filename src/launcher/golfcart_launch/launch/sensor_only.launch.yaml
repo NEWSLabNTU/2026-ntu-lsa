@@ -38,7 +38,7 @@ launch:
     description: "LiDAR model (vlp32c) - empty string uses suite default"
 
 # Real defaults, never "" and never the environment: these reach the sensor kit
-# by name now (our tier4_sensing_component copy), and an empty imu_source or
+# by name now (our component_sensing copy), and an empty imu_source or
 # gnss_receiver aborts the launch. Same values as golfcart.launch.yaml.
 - arg:
     name: camera_model
@@ -127,11 +127,11 @@ launch:
     description: "Autoware model/artifact directory. Must be WRITABLE: TensorRT caches .engine files here."
 
 - include:
-    file: "$(find-pkg-share golfcart_launch)/config/perception/preset/$(var perception_preset)_preset.yaml"
+    file: "$(find-pkg-share golfcart_perception_config)/config/preset/$(var perception_preset)_preset.yaml"
 
 # Include localization preset (defines twist_source)
 - include:
-    file: "$(find-pkg-share golfcart_launch)/config/localization/preset/$(var localization_preset)_preset.yaml"
+    file: "$(find-pkg-share golfcart_localization_config)/golfcart/preset/$(var localization_preset)_preset.yaml"
 
 - include:
     file: "$(find-pkg-share golfcart_launch)/launch/golfcart_autoware.launch.xml"

@@ -14,7 +14,7 @@
 #         DURATION is shorter.
 #
 # Either way the detector reads the production files under
-# golfcart_launch/config/localization/reflective_pose: board_detector.param.yaml
+# golfcart_localization_config/golfcart/reflective_pose: board_detector.param.yaml
 # and scenarios/SCENARIO/detector.yaml. Nothing is copied or overridden.
 set -euo pipefail
 

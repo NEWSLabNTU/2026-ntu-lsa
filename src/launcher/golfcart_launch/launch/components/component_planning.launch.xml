@@ -6,7 +6,7 @@
 
   Upstream resolves module_preset inside autoware_planning_config's share
   directory, so a preset there can only switch modules on and off. Here
-  module_preset names a file under golfcart_launch/config/planning/preset/,
+  module_preset names a file under golfcart_planning_config/config/preset/,
   included first. Its arg defaults become launch configurations before
   upstream's planning.launch.xml includes its own default preset, and an
   argument that already has a value keeps it, so ours win and the rest fall
@@ -18,8 +18,7 @@
 
   On 1.5.0 this was a full copy of tier4_planning_component with every
   parameter path spelled out; 2.1.0 gives each path an argument default inside
-  planning.launch.xml, so this passes only the six. The file name is kept so
-  the callers and test_planning_preset.py did not move.
+  planning.launch.xml, so this passes only the six.
 -->
 <launch>
   <arg name="module_preset" default="default"/>
@@ -43,7 +42,7 @@
     </include>
   </group>
 
-  <include file="$(find-pkg-share golfcart_launch)/config/planning/preset/$(var module_preset)_preset.yaml"/>
+  <include file="$(find-pkg-share golfcart_planning_config)/config/preset/$(var module_preset)_preset.yaml"/>
   <let name="golfcart_planning_config_dir" value="$(find-pkg-share autoware_planning_config)/config/scenario_planning"/>
   <arg name="golfcart_common_param_path" default="$(var golfcart_planning_config_dir)/common/common.param.yaml"/>
   <arg name="golfcart_obstacle_stop_param_path" default="$(var golfcart_planning_config_dir)/lane_driving/motion_planning/motion_velocity_planner/obstacle_stop.param.yaml"/>

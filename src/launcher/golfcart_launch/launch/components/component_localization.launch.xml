@@ -21,7 +21,7 @@
   <arg name="launch_rigloc" default="true"
        description="twist_source:=rigloc: start the localizer here (false: another host runs it)"/>
   <arg name="rigloc_param_file"
-       default="$(find-pkg-share golfcart_launch)/config/localization/rigloc/rigloc.param.yaml"
+       default="$(find-pkg-share golfcart_localization_config)/golfcart/rigloc/rigloc.param.yaml"
        description="twist_source:=rigloc: overlay on rigloc_launch's rigloc.param.yaml"/>
   <arg name="rigloc_out_dir" default="" description="twist_source:=rigloc: the localizer's run logs; empty: none"/>
   <!-- The EKF's parameters, the same for every twist source (rigloc's IMU-rate

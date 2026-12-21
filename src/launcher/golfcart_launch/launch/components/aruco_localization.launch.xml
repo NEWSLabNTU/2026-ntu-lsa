@@ -11,7 +11,7 @@
   <!-- Ours alone, not part of Autoware's localization tree, so it stays in
        golfcart_launch rather than in loc_config_path. -->
   <arg name="aruco_localizer_param_file"
-       default="$(find-pkg-share golfcart_launch)/config/localization/aruco_localizer.param.yaml"/>
+       default="$(find-pkg-share golfcart_localization_config)/golfcart/aruco/aruco_localizer.param.yaml"/>
   <arg name="aruco_tag_map_path"/>
   <arg name="twist_source" default="gyro_odom"/>
   <!-- The camera set is fixed here by the three remaps below and by
@@ -26,7 +26,7 @@
        the binary and nothing else, so a config file inside the Rust package
        never reaches install/. -->
   <arg name="detector_config_path"
-       default="$(find-pkg-share golfcart_launch)/config/localization/aruco_detector.param.yaml"/>
+       default="$(find-pkg-share golfcart_localization_config)/golfcart/aruco/aruco_detector.param.yaml"/>
   <arg name="detector_debug_overlay" default="false"/>
   <arg name="sim_detector_config"
        default="$(find-pkg-share aruco_sim_detector)/config/sim_detector.param.yaml"/>

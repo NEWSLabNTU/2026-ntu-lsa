@@ -51,7 +51,7 @@ from typing import Dict, Iterator, List, Optional, Sequence, Tuple
 import numpy as np
 
 REPO = Path(__file__).resolve().parents[2]
-SCENARIO = (REPO / 'src/launcher/golfcart_launch/config/localization/reflective_pose'
+SCENARIO = (REPO / 'src/launcher/golfcart_localization_config/golfcart/reflective_pose'
             / 'scenarios/basement/detector.yaml')
 POSE_TOPIC = '/localization/pose_estimator/pose_with_covariance'
 CLOUD_TOPIC = '/sensing/lidar/vlp32/velodyne_points'

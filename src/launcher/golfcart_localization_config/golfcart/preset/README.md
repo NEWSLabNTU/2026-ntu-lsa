@@ -56,7 +56,7 @@ a smoother.
 
 **Configuration**:
 - `twist_source`: `rigloc`
-- the localizer's parameters: `config/localization/rigloc/rigloc.param.yaml` (an overlay on
+- the localizer's parameters: `golfcart_localization_config/golfcart/rigloc/rigloc.param.yaml` (an overlay on
   rig_localization's documented `rigloc_launch/config/rigloc.param.yaml`)
 
 **Where it runs**: `launch/components/rigloc_twist.launch.xml`. Under `host:=all` with the

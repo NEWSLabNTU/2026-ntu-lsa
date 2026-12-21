@@ -19,7 +19,7 @@ Strip out AutoSDV leftovers and establish the golf cart baseline. Both groups wo
    - Remove `seyond_ros_driver` submodule (Robin-W/Seyond LiDAR, not used on golf cart)
    - Remove Cube1 and Robin-W code paths from `lidar.launch.xml` (lines 17-26), keep only `vlp32c`
    - Remove ZED camera references from `sensor_kit.xacro` (lines 89-111, `zed_wrapper` include)
-   - Clean up `scripts/check/sensors.launch.xml` — it still launches Seyond driver and old camera config
+   - Clean up `src/launcher/golfcart_launch/launch/sensor_check.launch.xml` — it still launches Seyond driver and old camera config
    - Remove stale rviz configs (`scripts/check/seyond.rviz`)
 2. **Velodyne VLP-32C bring-up** — Verify network config (192.168.7.10), confirm point cloud in RViz, measure mount position and update `sensor_kit_calibration.yaml` (currently all zeros).
 3. **u-blox GNSS bring-up** — Configure serial port, test fix, verify `/sensing/gnss/pose` topic. Install udev rules.
@@ -131,7 +131,7 @@ Both groups work together.
 | Seyond (Robin-W) LiDAR driver      | `src/sensor_component/external/seyond_ros_driver` | Remove submodule                          |
 | Cube1/Robin-W launch paths         | `lidar.launch.xml` lines 17-26                    | Delete                                    |
 | ZED camera xacro/calibration       | `sensor_kit.xacro`, `sensor_kit_calibration.yaml` | Replace with TIER IV cameras              |
-| Sensor check script                | `scripts/check/sensors.launch.xml`                | Remove Seyond + old camera, keep Velodyne |
+| Sensor check script                | `src/launcher/golfcart_launch/launch/sensor_check.launch.xml`                | Remove Seyond + old camera, keep Velodyne |
 | Seyond/camera rviz configs         | `scripts/check/seyond.rviz`, `camera_c1.rviz`     | Remove or replace                         |
 | `golfcart_runtime` submodule        | `src/system/golfcart_runtime`                    | Renamed 2026-08-13                        |
 | `golfcart_system_monitor` submodule | `src/system/golfcart_system_monitor`             | Renamed 2026-08-13                        |
