@@ -45,12 +45,12 @@ ros:
 # on Humble.
 autoware:
   version: "2.1.0"
-  release: "2.1.0-1"
+  release: "2.1.0-humble-3"
   universe: "0.53.2"
   platforms:
     ubuntu2204:
-      deb: "autoware-localrepo-2-1-0_2.1.0-1ubuntu2204_all.deb"
-      sha256: "55db8d65917f6adc726a22f05c6f29f96c42030da00bbfd2e1d7e2e5ef7624b0"
+      deb: "autoware-localrepo-2-1-0_2.1.0-3ubuntu2204_all.deb"
+      sha256: "fd749e5755e37551f105a7b2047e90241cf91a67aef841953cf062de624f8943"
     jetpack62:
-      deb: "autoware-localrepo-2-1-0_2.1.0-1jetpack62_all.deb"
-      sha256: "ff095309e3662016d206d11cf90526e51fabc6ca68dc48c79842813a3ef2f902"
+      deb: "autoware-localrepo-2-1-0_2.1.0-3jetpack62_all.deb"
+      sha256: "ab5361759c2069edf7cbc8c4fde82d4d20e50e37a92a8ad5e22f4edd45e06338"
