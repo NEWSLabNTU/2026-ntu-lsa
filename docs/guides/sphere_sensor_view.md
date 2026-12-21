@@ -10,7 +10,7 @@ just tool sphere-demo   # against synthetic sensors, no vehicle needed
 ```
 
 Design: [sphere_sensor_view.md](../design/sphere_sensor_view.md).
-Phase: [5-sphere-sensor-view.md](../roadmaps/5-sphere-sensor-view.md).
+Phase: [issue #30](https://github.com/NEWSLabNTU/2026-ntu-lsa/issues/30).
 
 **This tool renders. It does not calibrate.**
 [LCTK](https://github.com/NEWSLabNTU/LCTK) computes the extrinsics; this reads
@@ -159,7 +159,7 @@ projection. The tool says "these disagree", not "your yaw is off by 3°".
 **Whether the intrinsics are right.** It applies whatever `camera_info` carries.
 If the distortion coefficients are wrong, the image is painted wrong and the
 tool cannot know. See
-[phase 3A](../roadmaps/3-indoor-a-camera-calibration.md) — this has been a real
+[phase 3A](https://github.com/NEWSLabNTU/2026-ntu-lsa/issues/25) — this has been a real
 problem on this vehicle.
 
 **Anything below its own resolution.** Judging a seam by eye is worth perhaps a

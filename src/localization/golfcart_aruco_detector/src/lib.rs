@@ -20,7 +20,7 @@
 //! a vehicle pose.
 //!
 //! Vendored from LCTK and merged into one package. What was dropped, and why,
-//! is in `docs/roadmaps/3-indoor-d5-detector.md`.
+//! is in issue #25.
 
 pub mod calibration;
 pub mod detector;

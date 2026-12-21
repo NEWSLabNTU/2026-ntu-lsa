@@ -102,7 +102,7 @@ just service doctor
 | [docs/guides/control_testing.md](docs/guides/control_testing.md) | supervised autonomous drive: roles, checks, engage order |
 | [DEVELOPMENT.md](DEVELOPMENT.md) | for developers: build, single-machine runs, simulators, project layout |
 | [docs/README.md](docs/README.md) | index of design notes, roadmaps and research |
-| [ROADMAP.md](ROADMAP.md) | the development plan |
+| [GitHub issues](https://github.com/NEWSLabNTU/2026-ntu-lsa/issues) | plans, open work and known problems |
 
 `just --list` shows every command.
 

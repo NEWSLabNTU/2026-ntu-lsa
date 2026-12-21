@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
 # Acceptance test for the mode availability strip (Phase 4-O sub-phase O-C).
-# See docs/roadmaps/4-diagnostics-observability.md.
+# See docs/design/diagnostics-and-mrm-visualization.md.
 #
 # Brings up the diagnostic graph aggregator, the AD API diagnostics node and
 # rosbridge, publishes a synthetic healthy /diagnostics for every leaf in the

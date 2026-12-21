@@ -7,7 +7,7 @@ current maintenance backlog; that is in
 [ndt-revisions-for-narrow-fov.md](ndt-revisions-for-narrow-fov.md).
 
 Sequenced with decision points in
-[docs/roadmaps/6-robinw-localization.md](../../roadmaps/6-robinw-localization.md).
+[issue #31](https://github.com/NEWSLabNTU/2026-ntu-lsa/issues/31).
 
 Every direction below is **evaluable now on existing dense-LiDAR rosbags**, with
 no Robin-W recording. What each bench can and cannot answer is at the bottom.

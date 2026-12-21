@@ -128,6 +128,13 @@ just build
 Do this on both machines. If setup steps changed, `./setup.sh --status` shows
 them as changed; run `./setup.sh` again.
 
+Pulling a change to a setup step does nothing until that step runs again. After
+pulling, `./setup.sh --status` lists steps whose script changed, on each machine.
+
+If every ROS node exits at once with `failed to create domain`, the kernel's network
+buffer limits are below what our DDS profiles ask for. Reinstalling the ZED SDK lowers
+one of them. Restore them with `./setup.sh --rerun cyclonedds-sysctl`.
+
 ## More
 
 - `./setup.sh --list` lists every step

@@ -294,7 +294,7 @@ $ ls /usr/lib/aarch64-linux-gnu/libnvidia-ml*
 That is not a missing package — there is no NVML on Tegra at all, and no version
 of `play_launch` can fill those columns on this board. The consequence is that
 **no run record this project has ever taken carries a GPU number.** Every GPU
-figure in `docs/roadmaps/5-gpu-localization-preprocessing.md` was read off a
+figure in `docs/design/cuda-pipeline-data-flow.md` was read off a
 hand-run `tegrastats` beside the stack, which is why they exist for two
 deliberate A/B sessions and for nothing else.
 
@@ -322,7 +322,7 @@ play_launch's format so the two files join on time. Run it beside a capture and
 the GPU columns stop being empty.
 
 That unblocks U0 of the CUDA upstreaming phase
-(`docs/roadmaps/5-upstream-cuda-preprocessor.md`), which needs the CUDA chain
+(issue #29), which needs the CUDA chain
 timed on the vehicle, and it removes the reason every GPU comparison so far had
 to be staged by hand.
 

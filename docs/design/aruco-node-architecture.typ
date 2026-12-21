@@ -1,5 +1,5 @@
 // ArUco Indoor Localizer — target node architecture
-// Spec: docs/superpowers/specs/2026-08-10-aruco-indoor-localizer-design.md
+// Spec: docs/design/aruco-indoor-localizer.md
 //
 // Build:  typst compile docs/design/aruco-node-architecture.typ
 // Pure standard-library Typst — no external packages, compiles offline.
@@ -85,7 +85,7 @@
 #v(-2.8mm)
 #text(size: 8pt, fill: c-soft)[
   Sole pose source indoors. No NDT, no point cloud map, no GNSS.
-  #h(4mm) Spec: `docs/superpowers/specs/2026-08-10-aruco-indoor-localizer-design.md`
+  #h(4mm) Spec: `docs/design/aruco-indoor-localizer.md`
 ]
 #v(0.8mm)
 

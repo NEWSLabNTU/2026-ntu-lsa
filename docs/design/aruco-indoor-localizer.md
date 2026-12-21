@@ -2,8 +2,8 @@
 
 **Status**: Draft, revised 2026-08-10 after scope change
 **Date**: 2026-08-10
-**Supersedes**: [2026-07-27-indoor-artag-localization-design.md](2026-07-27-indoor-artag-localization-design.md)
-**Phase docs**: [3-indoor-localization.md](../../roadmaps/3-indoor-localization.md)
+**Supersedes**: [indoor-artag-localization.md](indoor-artag-localization.md)
+**Phase docs**: [issue #25](https://github.com/NEWSLabNTU/2026-ntu-lsa/issues/25)
 
 ---
 
@@ -115,7 +115,11 @@ three bad corners hide behind the fourth.
 
 Multi-camera is free: cameras differ only in `T_base→cam_c` and `K_c`. Near
 markers self-weight, because they subtend more pixels and carry a larger
-Jacobian. Covariance is `σ̂²(JᵀJ)⁻¹` with `σ̂²` from residuals at `dof = 2N − 6`.
+Jacobian. Covariance is `(JᵀWJ)⁻¹`. The weight matrix
+already carries `1/σ²_px`, so scaling by a residual-derived `σ̂²`, as this section
+first proposed, counts the noise twice and collapses the covariance to zero
+whenever the data happens to fit well. `σ̂²` is kept as a diagnostic: it sits near
+1 when the assumed corner noise matches reality.
 
 **Do not fuse by multiplying per-marker Gaussians.** Adámek et al. (Sensors
 23(12):5746, 2023, §6.3) show the independence assumption breaks and the fused
@@ -597,7 +601,7 @@ The localizer publishes this on `~/status` and to `/diagnostics`. The
 dead-reckoning budget is a configured duration derived from measured IMU drift
 and odometry error against an allowable position error — **it must be set from
 measurement, not guessed**, and when it expires the vehicle stops. The repo's
-existing MRM configuration ([docs/guides/mrm_configuration.md](../../guides/mrm_configuration.md))
+existing MRM configuration ([docs/guides/mrm_configuration.md](../guides/mrm_configuration.md))
 is the hook.
 
 ### The coverage survey is a required deliverable

@@ -3,7 +3,7 @@
 # Report the QoS of every diagnostic-graph topic a monitor would subscribe, and
 # prove whether a late-joining subscriber can interpret the graph at all.
 #
-# Phase 4-O check O-A. See docs/roadmaps/4-diagnostics-observability.md.
+# Phase 4-O check O-A. See docs/design/diagnostics-and-mrm-visualization.md.
 #
 # Why this exists. `struct` and `status` are separate messages joined by array
 # index: DiagLinkStruct carries parent and child as indices into the struct's

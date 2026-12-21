@@ -6,7 +6,7 @@ transforms are divided between the camera driver and Autoware.
 Last updated: 2026-08-12
 
 Related: [multi_machine_deployment.md](multi_machine_deployment.md),
-[../roadmaps/2-zed-camera-integration.md](../roadmaps/2-zed-camera-integration.md)
+[issue #24](https://github.com/NEWSLabNTU/2026-ntu-lsa/issues/24)
 
 ---
 

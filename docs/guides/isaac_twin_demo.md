@@ -2,7 +2,7 @@
 
 The cart's own Autoware drives the golf cart in the NTU campus twin on Isaac Sim. The drive
 makes one or two turns at the T junction in front of 學新館. The plan and its runs are in
-[roadmap 10](../roadmaps/10-isaac-twin-demo.md).
+[roadmap 10](https://github.com/NEWSLabNTU/2026-ntu-lsa/issues/35).
 
 This page assumes newslab-118-server, which is already set up. Run every command from the
 repository root. For another host, see [Setting up a new host](#setting-up-a-new-host).

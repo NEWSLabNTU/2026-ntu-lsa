@@ -287,7 +287,7 @@ to be "X exists and nobody launches it".
 | `logging_node` | `autoware_diagnostic_graph_utils` | prints the graph as a tree to a terminal | launched, `enable_terminal_log: false` |
 | `tree` | `autoware_diagnostic_graph_aggregator` | offline dump of a graph YAML | design-time, not runtime |
 | `dump_node` | `autoware_diagnostic_graph_utils` | live graph dump | not launched; the closest thing to what we want |
-| `dummy_diag_publisher` | `autoware_dummy_diag_publisher` | **injects synthetic faults** | launched already; the fault-injection path for testing |
+| `dummy_diag_publisher` | `autoware_dummy_diag_publisher` | **injects synthetic faults** | off by default; `just diag inject` is what we use |
 
 Two of these change the plan.
 
@@ -298,9 +298,9 @@ exactly why `monitor_topics.yaml` carries a hardcoded type map that silently
 skips anything unlisted. Over rosbridge the browser subscribes by topic name and
 the server contributes nothing per-type.
 
-**`dummy_diag_publisher` is already running** and can force any leaf to a chosen
-level. Every view proposed below can be exercised against a parked vehicle, or
-none at all, without waiting for a real fault.
+**Faults can be forced without hardware**: `just diag inject 'NAME=ERROR'` puts any
+leaf at a chosen level. Every view proposed below can be exercised against a parked
+vehicle, or none at all, without waiting for a real fault.
 
 ### Deliberately not proposed
 
@@ -353,25 +353,62 @@ thing gets built, this is it.
 **A2. Fault path, not fault tree.** When a mode goes unavailable, show the path
 from that mode root down to the leaf that caused it. Rendering all 63 nodes is a
 wall of green that hides the one red line through it, so collapse to the failing
-path by default and expand on demand. `is_dependent` on `DiagNodeStatus`
-distinguishes a node that failed from one that merely inherited a failure, so the
-originating leaf is identifiable rather than guessed.
+path by default and expand on demand. Attribution is structural: walk down from the
+mode root through units that are themselves bad and report the bad diagnostic
+**leaves**. A leaf is an origin; a unit above it has only inherited. (See
+"Fields that exist and carry nothing" below for why `is_dependent` cannot do this.)
 
 **A3. MRM timeline.** `MrmState` is a state machine, and what matters after an
 incident is the sequence: when availability dropped, when `mrm_handler` reacted,
 which operator ran, whether it reached `MRM_SUCCEEDED`. A strip chart of
 `mrm_state` beside `hazard_status.level` answers post-run questions no
-instantaneous view can. Label the behaviours from `ListMrmDescription`, not from
-a hardcoded enum. The enum is deprecated in the message file.
+instantaneous view can. The page keeps the worst
+level seen per mode since load, with its causes, and dims a mode that recovered,
+so a fault that has already cleared is still attributable.
 
-`latch_level` on `DiagNodeStatus` is worth surfacing in all three: it records the
-worst level seen, so a fault that has already cleared is still attributable. The
-graph therefore retains transitions that a naive sampler loses, the same problem
-as §4.2, already solved on the Autoware side.
+### Fields that exist and carry nothing
 
-### The structural question to settle first
+Three message fields this design first relied on are inert in this deployment.
+The messages describe what Autoware's diagnostics *can* express, not what our
+graph fills in, so check any new field against a live graph before using it.
 
-The current monitor is a rclpy node with a hardcoded type map, plus Flask. Every
+- `DiagNodeStatus.is_dependent` is false on every node, including nodes that
+  plainly inherit their level from a child.
+- `DiagNodeStatus.latch_level` stays 0 even at ERROR: no unit in the graph is
+  configured to latch.
+- `/api/fail_safe/list_mrm_description` returns an empty list, because nothing
+  sets `mrm_descriptions`. The deprecated `MrmState.behavior` enum is what we have.
+
+### The graph topics, and why the page reads them through rosbridge
+
+`struct` and `status` are joined by array index: a status message has no names, so
+a subscriber without the struct cannot interpret it. Measured 2026-08-21 (1.5.0;
+`just diag qos` repeats it):
+
+| Topic | Reliability | Durability |
+|---|---|---|
+| `/diagnostics_graph/struct` | reliable | transient local |
+| `/diagnostics_graph/status` | reliable | volatile |
+| `/api/system/diagnostics/struct` | reliable | transient local |
+| `/api/system/diagnostics/status` | **best effort** | volatile |
+
+- Late joiners get the struct. When the aggregator restarts, the graph `id`
+  changes: compare it on every status and fetch the struct again.
+- The two API topics need different profiles, and the internal and API `status`
+  topics disagree with each other. One profile for both receives nothing on one of
+  them, silently.
+- rosbridge derives the profile per topic from the publishers, so that mistake is
+  not available there. It also connects when the browser subscribes before Autoware
+  starts. The whole feed is about 70 KiB/s at 10 Hz
+  (`scripts/check/rosbridge_graph_feed.sh` repeats the measurement); throttle it before fanning it out or
+  sending it across the link.
+- The liveness table stays an rclpy node: a sensor that never starts produces no
+  diagnostic, so the graph cannot show it.
+- The page must say "bridge down", not "no faults", when the websocket fails.
+
+### How the question was first put
+
+The monitor at the time was a rclpy node with a hardcoded type map, plus Flask. Every
 topic above costs a subscription, a type-map entry and a serialiser, and the type
 map is why GNSS entries were silently skipped for so long. With `rosbridge_server`
 already installed, the browser can subscribe `/api/system/diagnostics/*` directly
@@ -384,10 +421,6 @@ publishing", which the graph does not.
 
 ## 8. Loose ends found on the way
 
-- `golfcart_system_monitor` is **commented out** of `golfcart.launch.yaml:316`.
-  Only `sensor_only.launch.yaml` and `logging_simulation.launch.yaml` launch it.
-  Whatever gets built here is not reachable from the normal launch until that is
-  decided one way or the other.
 - `logging_diag_graph` runs in every launch with `enable_terminal_log` defaulting
   to `false`. It is a node doing nothing. Either turn it on or drop it.
 - The 2026-08-18 run shows 12 distinct `topic_state_monitor_*` leaves at ERROR

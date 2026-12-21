@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # What the camera transcode path can actually do on THIS machine.
 #
-# Answers, in order, the questions docs/roadmaps/2-camera-image-pipeline.md
+# Answers, in order, the questions docs/design/camera_image_pipeline.md
 # lists as blockers, and prints a verdict for each rather than a wall of caps:
 #
 #   3  does nvv4l2camerasrc exist, and will it bind to the oToBrite driver?

@@ -8,7 +8,7 @@
 # WHY RECORDING IS ITS OWN UNIT: until 2026-08-14 the recorders ran as `node:`
 # entries inside golfcart.launch.yaml, i.e. as play_launch children. Every
 # multi-gigabyte bag stopped from the foreground came out with a 0-byte
-# metadata.yaml (docs/roadblocks.md, "play_launch does not finalize bags when
+# metadata.yaml ("play_launch does not finalize bags when
 # stopped from the foreground"): the data was intact, only finalization was
 # lost. A controlled pair of runs on 2026-08-14 — same size, same disk, minutes
 # apart — showed the systemd-supervised bag finalizing and the foreground one

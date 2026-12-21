@@ -5,7 +5,7 @@ one sphere centred on `base_link`, so that a wrong extrinsic becomes something
 you can see rather than something you compute.
 
 Status: proposed, 2026-08-24. Nothing implemented.
-Phase doc: [5-sphere-sensor-view.md](../roadmaps/5-sphere-sensor-view.md).
+Phase doc: [issue #30](https://github.com/NEWSLabNTU/2026-ntu-lsa/issues/30).
 
 ## Scope
 
@@ -21,7 +21,7 @@ different and much larger program, and because the value here comes precisely
 from being downstream: it consumes the calibration the running system is
 actually using, not a file that is meant to describe it.
 
-Related: [Phase 3A camera calibration](../roadmaps/3-indoor-a-camera-calibration.md),
+Related: [Phase 3A camera calibration](https://github.com/NEWSLabNTU/2026-ntu-lsa/issues/25),
 whose output this tool checks.
 
 ---
@@ -265,7 +265,7 @@ projection maths was written. It did not.
 
 All four are done, followed by a round of hardening that a real dataset forced
 and a first pass at cost. What remains is in the
-[phase doc](../roadmaps/5-sphere-sensor-view.md): finish the performance items,
+[phase doc](https://github.com/NEWSLabNTU/2026-ntu-lsa/issues/30): finish the performance items,
 run it on the vehicle, and let that decide which of S5 to S8 is worth building.
 
 ---

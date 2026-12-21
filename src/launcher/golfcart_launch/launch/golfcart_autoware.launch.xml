@@ -141,7 +141,7 @@
          if="$(eval '\'$(var pose_source)\' == \'aruco\' and \'$(var launch_perception)\' == \'false\'')"/>
     <!-- Ours, not autoware_launch's: it drops the three system monitors that
          cannot succeed on an Orin and points net_monitor at a device list
-         instead of ["*"]. See that file and docs/known-config-defects.md. -->
+         instead of ["*"]. See that file. -->
     <include file="$(find-pkg-share golfcart_launch)/launch/components/tier4_system_component.launch.xml">
       <arg name="diagnostic_graph_aggregator_graph_path"
            value="$(var resolved_diagnostic_graph_path)"/>

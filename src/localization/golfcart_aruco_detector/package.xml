@@ -9,7 +9,7 @@
 
     Vendored from LCTK (rust/aruco-config, rust/aruco-detector, rust/aruco-locator,
     ros/aruco_locator_node) and merged into one package. LCTK keeps its own copy
-    for calibration; see docs/roadmaps/3-indoor-d5-detector.md for what was
+    for calibration; see issue #25 for what was
     dropped in the merge and why.
   </description>
   <maintainer email="dev@golfcart.org">Golf Cart Team</maintainer>

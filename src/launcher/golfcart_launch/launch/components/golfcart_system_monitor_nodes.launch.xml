@@ -22,7 +22,7 @@
     Defaults stay true so this file behaves like upstream's; the golf cart turns
     them off in tier4_system_component.launch.xml next door. A permanently red
     leaf is worse than an absent one, because absent is visible and red is
-    background. See docs/known-config-defects.md.
+    background.
   -->
   <arg name="launch_gpu_monitor" default="true"/>
   <arg name="launch_hdd_monitor" default="true"/>

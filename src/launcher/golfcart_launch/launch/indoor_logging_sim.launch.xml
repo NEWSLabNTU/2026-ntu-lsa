@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <!--
   Indoor cold start from the reflective board, driven by a replayed bag: the
-  D1a replay of docs/roadmaps/7-reflective-board-cold-start.md.
+  D1a replay of issue #32.
 
   Bring the bag up PAUSED first, then this, then resume; `just indoor-test`
   runs the sequence in order and says why the order matters:

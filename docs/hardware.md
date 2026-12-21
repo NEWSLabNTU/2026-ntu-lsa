@@ -32,7 +32,7 @@ Dashed lines are optional or not working.
 ## master
 
 Advantech AFE-R750, a Jetson AGX Orin module running JetPack 6.2 (Ubuntu 22.04,
-ROS 2 Humble, Autoware 1.5.0). It runs the whole Autoware stack.
+ROS 2 Humble; Autoware 2.1.0 is supported, its rollout is [#36](https://github.com/NEWSLabNTU/2026-ntu-lsa/issues/36)). It runs the whole Autoware stack.
 
 | device | connection | address / device | notes |
 |---|---|---|---|
@@ -127,11 +127,11 @@ Known VCU limits:
 | issue | effect |
 |---|---|
 | Steering report (`0x102`) reads 0 for left turns | vendor bug. Watch the wheels, not `/vehicle/status/steering_status` |
-| Speed signals are whole km/h | the report is coarse; the interface converts to m/s |
+| Speed signals are m/s since the November 2026 vendor update (whole km/h before) | the report has no sign; the interface takes it from the gear. The speed command is assumed to be m/s too, not yet confirmed in AUTO |
 | `min_speed_mps: 0.8` | whenever the cart moves, it moves at 2.9 km/h or faster, whatever the planner asks (1.5 m/s, 5.4 km/h, until 2026-11-10). The ceiling is `max_speed_mps: 2.5` (9 km/h) |
 | Right steering stops at about 22 degrees | the mechanical limit is less than the left side |
 
-Detail and status: [Phase 9 roadmap](roadmaps/9-mingda-autonomous-driving.md).
+Detail and status: [#40](https://github.com/NEWSLabNTU/2026-ntu-lsa/issues/40).
 
 ## Not on the cart
 

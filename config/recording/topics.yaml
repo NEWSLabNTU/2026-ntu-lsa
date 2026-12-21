@@ -69,7 +69,7 @@ classes:
       # anything that computes a pose from an image (the ArUco detector blocks
       # waiting for a CameraInfo), and it costs ~1 kB a message against 300 kB
       # of JPEG. All three calibration files are one calibration copied three
-      # times: blocker 2 in docs/roadmaps/2-camera-image-pipeline.md.
+      # times: blocker 2 in docs/design/camera_image_pipeline.md.
       - /sensing/camera/left/image_raw/compressed
       - /sensing/camera/left/camera_info
       - /sensing/camera/right/image_raw/compressed

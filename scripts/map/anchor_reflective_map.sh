@@ -16,7 +16,7 @@
 # The detector file is the scenario's falcon_map.yaml, read from the source
 # tree by path (it is never launched, so it is not taken from install/). The
 # basement one is the configuration the survey team actually anchored with,
-# reproduced to five decimals (docs/roadmaps/7-reflective-board-cold-start.md,
+# reproduced to five decimals (issue #32,
 # B3), and this script checks every run against that same bar: the transform
 # printed by the tool is compared with the existing board_anchor.yaml.
 #

@@ -315,7 +315,7 @@ fn to_message(detection: &MarkerDetection) -> ArucoDetection {
 /// raw colour one. What used to be two functions here -- one calling `imdecode`
 /// and one juggling `cvt_color` per encoding -- is that crate's job, and the
 /// `CompressedImage.format` contract came with it. See
-/// docs/roadmaps/2-camera-image-pipeline.md.
+/// docs/design/camera_image_pipeline.md.
 ///
 /// No copy: the `Mat` points into the decoded buffer. The caller keeps the
 /// frame alive for as long as it uses the `Mat`, which is the same discipline

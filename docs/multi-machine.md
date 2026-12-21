@@ -207,7 +207,7 @@ Recording used to be part of the launch (`record:=true`), and that argument no
 longer exists. Two reasons it moved out. You could not start or stop a recording
 without restarting the whole stack; and as a play_launch child, every
 multi-gigabyte bag stopped from the foreground came out with a 0-byte
-`metadata.yaml` (see docs/roadblocks.md). Outside that process tree, play_launch's
+`metadata.yaml`. Outside that process tree, play_launch's
 shutdown cannot reach the recorder at all.
 
 Before sessions (2026-11-09) the unit wrote `$GOLFCART_BAG_DIR/<role>_<ts>`,
@@ -505,6 +505,24 @@ there.
 `git@github.com:...` and a non-interactive ssh session carries no agent. Pull
 from an interactive shell on the orin.
 
+**The orin has no internet.** Update it from the master over ssh, submodules
+included. It needs its public key on the master. On the orin:
+
+```bash
+M=ubuntu@192.168.125.100:/mnt/external/2026-golf-cart   # the master's checkout
+git fetch "$M" main && git merge --ff-only FETCH_HEAD
+git submodule foreach --quiet '
+  gd=$(git rev-parse --absolute-git-dir | sed "s|.*/\.git/modules/|.git/modules/|")
+  git fetch -q '"$M"'/$gd "+refs/heads/*:refs/remotes/mstr/heads/*" "+refs/remotes/origin/*:refs/remotes/mstr/origin/*"'
+git submodule update --init --recursive
+```
+
+Both refspecs are needed: some pinned commits are only on the master's
+`refs/remotes/origin/*`. Never commit on the orin. If `cuda_ndt_matcher`'s
+`Cargo.lock` blocks the update, `git checkout -- Cargo.lock` there; the build
+rewrites it. Used on 2026-09-08 for 233 commits; a submodule added since then has to
+be cloned once with internet.
+
 **Nothing is discovered between the hosts.** Run `just service doctor` — it prints the
 profile that resolved, where it came from, and whether the current shell is
 carrying a different `CYCLONEDDS_URI` than the one the marker now selects. The
@@ -537,8 +555,7 @@ rm -f <bag>/metadata.yaml
 ros2 bag reindex <bag>
 ```
 
-The full measurement — two 3 GB bags differing only in how they were stopped — is
-in docs/roadblocks.md. Bag size was never the variable, and the mechanism behind
+Measured on two 3 GB bags that differ only in how they were stopped. Bag size was never the variable, and the mechanism behind
 it was never identified; taking the recorder out of that process tree sidesteps it
 rather than explaining it.
 

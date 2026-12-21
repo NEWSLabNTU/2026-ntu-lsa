@@ -6,7 +6,7 @@ Guidance for Claude Code when working with this repository.
 An autonomous golf cart on the Autoware 2.1.0 apt distribution (`autoware-full-2-1-0`,
 universe 0.53.2), ROS 2 Humble, two Jetson AGX Orins (JetPack 6.2). It drives
 supervised autonomous laps indoors (Ming-Da basement) and is starting outdoor runs on
-the NTU campus; a 華夏科大 campus deployment is the eventual goal.
+the NTU campus.
 [docs/hardware.md](docs/hardware.md) is the authoritative hardware picture.
 
 **The system as it is (2026-11):**
@@ -26,14 +26,13 @@ the NTU campus; a 華夏科大 campus deployment is the eventual goal.
   `golfcart_vehicle_interface` from the vendor DBC. No PWM anywhere.
 - **Maps** (`data/`): `mingda-basement` (indoor loop, the one driven most),
   `basement-indoor`, `ntu-campus-planning/{r01,r02}` (MGRS, outdoor), `COSS-map-planning`.
-  `data/huaxia-campus/` does NOT exist; nothing may depend on it.
 - **Localization**: `cuda_ndt` on the VLP-32C, EKF with gyro odometry; seeded by GNSS
   outdoors or by the retroreflective board indoors.
 - **Planning/control**: Autoware's planner and controller, engaged under supervision.
   Perception is off by default (stand-in grid and cloud), so nothing stops for people.
 
-The migration plan from the original golf cart project is history:
-[docs/roadmaps/0-migration.md](docs/roadmaps/0-migration.md).
+Plans, open work and known defects are GitHub issues, not files; see "Plans, open work
+and defects are GitHub issues" below.
 
 ## Essential Commands
 
@@ -375,7 +374,6 @@ the compressed copies. After editing a map in git, `just data pack <file.pcd>`
 and commit the `.zst`, never the `.pcd`. See docs/maps.md.
 
 - **data/COSS-map-planning/** - Practice map (from Golf Cart)
-- **data/huaxia-campus/** - planned production map. DOES NOT EXIST; nothing may depend on it.
 - **data/models/** - ML models (YOLOX, CenterPoint, TensorRT)
 
 ### Build Artifacts
@@ -722,8 +720,7 @@ strength of it.
 It has NOT been re-measured on the Orin, which is the machine that matters, and
 the old number came from there. If a stack comes up and never localizes, this
 is still the first thing to suspect and `pose_source:=ndt` is still the control
-run that isolates it. See
-[docs/handover/2026-08-30-cuda-pipeline-to-orin.md](docs/handover/2026-08-30-cuda-pipeline-to-orin.md).
+run that isolates it.
 
 **Sensor choices are launch arguments, never environment variables.**
 `camera_model`, `capture_profile`, `imu_source`, `gnss_receiver`, `use_ntrip`
@@ -763,25 +760,11 @@ Halves cannot be mixed, and the launch refuses to try. The CUDA concatenator
 subscribes over `cuda_blackboard` and needs the `pointcloud_before_sync/cuda`
 negotiation topic that only the CUDA preprocessor publishes.
 
-**Only the Velodyne is preprocessed.** The Seyond publishes `PointXYZIRC` with no
-per-point time field, so as configured it cannot be deskewed by CPU or GPU; it
-reaches the concatenator raw.
-
-**Corrected 2026-08-30: the vendor driver already has the field.** It ships
-`seyond::PointXYZIT` with a per-point `double timestamp`, selected by
-`POINT_TYPE` in its CMakeLists and its own default. What is missing is the
-conversion into Autoware's `PointXYZIRCAEDT`, whose `time_stamp` is an offset
-from the scan start rather than an absolute double. That is a field mapping and
-some arithmetic in this repo, not a vendor change. See
-docs/research/localization/robinw-autoware-pipeline.md.
-
-**And there is a second, separate gap found 2026-08-30.** `NEWSLabNTU/seyond_ros_driver`
-already emits Autoware's `PointXYZIRC` (`8e99e38`), but registers the field
-*names* as `I`, `R`, `C` where Autoware compares them literally against
-`intensity`, `return_type`, `channel`
-(`autoware_pointcloud_preprocessor/src/utility/memory.cpp`). So the cloud is
-rejected by every preprocessing node today, independently of the timestamp
-question. Three string literals. See docs/roadmaps/6-robinw-localization.md, R0-a.
+**Only the Velodyne is preprocessed.** The Seyond Falcon reaches the concatenator
+raw, so its points are not corrected for the cart's motion, and localization reads
+the combined cloud. The driver has published `PointXYZIRCAEDT`, with a time per
+point, since 2026-09-11, so this is now a wiring choice (`PASSTHROUGH_LIDARS` in
+`pointcloud_preprocessor.launch.py`), not a driver limit.
 
 Full reasoning and the measurements behind it:
 [docs/research/sensing/autoware-cuda-pointcloud-chain.md](docs/research/sensing/autoware-cuda-pointcloud-chain.md)
@@ -881,7 +864,7 @@ Trigger `/localization/board_pose_initializer/reinitialize` still works.
 through `indoor_logging_sim.launch.xml` (`bag` paused, `up`, `rviz`, `resume`,
 `down`; `fake-tf` only for the standalone detector). The bag has one topic and
 no velocity, so the replay proves initialization only. Design and status:
-[docs/roadmaps/7-reflective-board-cold-start.md](docs/roadmaps/7-reflective-board-cold-start.md).
+[issue #32](https://github.com/NEWSLabNTU/2026-ntu-lsa/issues/32).
 
 #### Driving autonomously (Phase 8)
 
@@ -926,7 +909,7 @@ reads the mode the VCU reports, and the interface's control-mode service only
 acknowledges it, both ways (golfcart_vehicle_launch 960a2be). `just can
 vcu-status` shows, receive only, what the VCU reports and what we send. Work items,
 exit criteria and the engage order:
-[docs/roadmaps/8-autonomous-driving.md](docs/roadmaps/8-autonomous-driving.md);
+[issue #33](https://github.com/NEWSLabNTU/2026-ntu-lsa/issues/33);
 procedure: [docs/guides/control_testing.md](docs/guides/control_testing.md).
 
 #### System Features
@@ -982,37 +965,20 @@ README.md is for people operating the cart; keep internals out of it.
 | [docs/recording.md](docs/recording.md) | users | record, fetch, merge, replay; where bags land |
 | [docs/maps.md](docs/maps.md) | users | map download, layout, checking a new map |
 | [DEVELOPMENT.md](DEVELOPMENT.md) | developers | `just run`, build skips, simulators, project layout, deprecated aliases |
-| [docs/README.md](docs/README.md) | developers | index of roadmaps, research, guides, archive |
+| [docs/README.md](docs/README.md) | developers | index of guides, designs and research |
 | [docs/multi-machine.md](docs/multi-machine.md) | developers | the two-host internals: domains, link bridge, units |
 
 There is no MkDocs book in this repository; earlier revisions of this file
 described one under `book/`.
 
-### Legacy Guides (docs/)
-| Guide | Description |
-|-------|-------------|
-| [docs/guides/sensor_configuration.md](docs/guides/sensor_configuration.md) | Sensor suites, NTRIP/RTK, localization |
-| [docs/guides/vehicle_calibration.md](docs/guides/vehicle_calibration.md) | OBSOLETE: the original PWM cart, not this one |
-| [docs/guides/lidar_integration.md](docs/guides/lidar_integration.md) | Velodyne VLP-32C, TensorRT |
-| [docs/guides/control_testing.md](docs/guides/control_testing.md) | First supervised autonomous drive: roles, pre-drive checks, engage order, stopping |
-| [docs/guides/mrm_configuration.md](docs/guides/mrm_configuration.md) | MRM (emergency stop) configuration |
-| [docs/multi-machine.md](docs/multi-machine.md) | Two-machine operation: `just up` / `just down`, per-host DDS profiles, orin lifecycle, recording |
-| [docs/design/zed_camera_integration.md](docs/design/zed_camera_integration.md) | ZED X launch structure, published topics, TF ownership split between the ZED driver and Autoware, IMU source selection |
-| [docs/roadmaps/2-zed-camera-integration.md](docs/roadmaps/2-zed-camera-integration.md) | ZED integration phase: work items, acceptance criteria, deferred field measurements |
-| [docs/guides/isaac_vslam_testing.md](docs/guides/isaac_vslam_testing.md) | Isaac SLAM testing |
-| [docs/design/isaac_vslam_integration.md](docs/design/isaac_vslam_integration.md) | Isaac SLAM architecture |
-| [docs/research/localization/ndt_parameter_tuning_coss_map.md](docs/research/localization/ndt_parameter_tuning_coss_map.md) | NDT tuning research |
-| [docs/research/localization/ndt_tuning_ntu_campus.md](docs/research/localization/ndt_tuning_ntu_campus.md) | NTU NDT tuning: crop range, voxel size, why the NVTL gate is not portable, and the traps |
-| [docs/research/safety/assurance-2.0-for-autoware-llm.md](docs/research/safety/assurance-2.0-for-autoware-llm.md) | Assurance 2.0 survey: formal safety case for Autoware + LM integration tiers |
-| [docs/design/lm_driving_tuning_workflow.md](docs/design/lm_driving_tuning_workflow.md) | LM driving integration: BEV-token input, zone-mask output, verifier-gated tuning workflow |
-| [docs/superpowers/specs/2026-07-27-indoor-artag-localization-design.md](docs/superpowers/specs/2026-07-27-indoor-artag-localization-design.md) | Indoor AR-tag + NDT localization design: tags replace GNSS for init, EKF correction, and NDT regularization |
-| [docs/roadmaps/3-indoor-localization.md](docs/roadmaps/3-indoor-localization.md) | Indoor localization phase master: sub-phases A (calibration) → B (mapping) → C (tag map) → D (runtime) |
-| [docs/roadmaps/2-camera-image-pipeline.md](docs/roadmaps/2-camera-image-pipeline.md) | Camera image pipeline: why JPEG, the `CompressedImage.format` contract, zero-copy capture, and the rclrs image_transport crate |
-| [docs/design/diagnostics-and-mrm-visualization.md](docs/design/diagnostics-and-mrm-visualization.md) | Diagnostics / MRM chain as it actually runs, why `/diagnostics_agg` is never published here, which ROS and Autoware viewers already exist, and the proposed views split across play_launch vs `golfcart_system_monitor` |
-| [docs/roadmaps/4-diagnostics-observability.md](docs/roadmaps/4-diagnostics-observability.md) | Phase 4-O: why the AD API is the subscription surface, why `transient_local` on the struct topic blocks the design, and the O-A..O-F work items |
-| [docs/roadmaps/5-sphere-sensor-view.md](docs/roadmaps/5-sphere-sensor-view.md) | Phase 5: RViz2 spherical sensor view — rendering-only extrinsic check, S1..S4, and why the sphere radius bounds what it can prove |
-| [docs/guides/sphere_sensor_view.md](docs/guides/sphere_sensor_view.md) | Spherical sensor view: how to read a seam, what sweeping the radius proves, and what the tool cannot tell you |
-| [docs/design/sphere_sensor_view.md](docs/design/sphere_sensor_view.md) | Spherical sensor view design: the display plugin, what is vendored from rviz_satellite, the two cloud modes |
+### Plans, open work and defects are GitHub issues
+There are no phase, roadmap, handover or defect documents in the repository, and none
+should be added. Open work goes in an issue at [2026-ntu-lsa](https://github.com/NEWSLabNTU/2026-ntu-lsa/issues): a `tracking` issue per
+project phase, with `bug` / `limitation` / `task` issues under it, and milestones for the
+goals. CONTRIBUTING.md has the rules; the repository is public, so no secrets there. Only
+guides, designs, principles and research stay in `docs/`; when an issue settles a design
+question, write the answer into `docs/design/`. The old documents are in git history
+(`git show 4d453de:docs/roadmaps/<file>`), linked from the issues.
 
 ## Known Issues
 
@@ -1031,7 +997,7 @@ described one under `book/`.
   2026-11-02). The Ming-Da loop is 5 km/h, 3 km/h through the narrow north lane, and tags its four
   corners `turn_direction: right` so the indicator blinks before each (`turn:` in the route YAML).
 
-- **Steering sign verified on the cart 2026-10-22** (Phase 8 V2): `invert_steering` (vehicle interface, 2026-08-12) is right; keyboard left (+5 deg) went out as -4.98 deg and turned the wheels left. The VCU's steering *report* is not usable yet: `0x102 Vcu_Ads_Tire_Angle` never goes negative, so every left angle reads 0.000 (raw bytes `00 00`, the VCU's doing, not our DBC decode), and `Vcu_Ads_Tire_Angular_Speed` is always 0. On 2026-11-06 the right side was live **in Manual** too (to +18.05 deg, `rosbags/can/can_can0_20261106_161744.log` on the master), so the earlier "live only in AUTO, frozen in Manual" (2026-10-22) no longer holds; reported to the vendor. Record with `just can record` **on the orin**, where the bus is. See [Phase 9](docs/roadmaps/9-mingda-autonomous-driving.md).
+- **Steering sign verified on the cart 2026-10-22** (Phase 8 V2): `invert_steering` (vehicle interface, 2026-08-12) is right; keyboard left (+5 deg) went out as -4.98 deg and turned the wheels left. The VCU's steering *report* is not usable yet: `0x102 Vcu_Ads_Tire_Angle` never goes negative, so every left angle reads 0.000 (raw bytes `00 00`, the VCU's doing, not our DBC decode), and `Vcu_Ads_Tire_Angular_Speed` is always 0. On 2026-11-06 the right side was live **in Manual** too (to +18.05 deg, `rosbags/can/can_can0_20261106_161744.log` on the master), so the earlier "live only in AUTO, frozen in Manual" (2026-10-22) no longer holds; reported to the vendor. Record with `just can record` **on the orin**, where the bus is. See [Phase 9](https://github.com/NEWSLabNTU/2026-ntu-lsa/issues/34).
 - **Network monitor errors**: AWS Greengrass socket errors (non-critical, ignore)
 - **Isaac ROS GXF libraries**: If `pose_source:=visual` or `pose_source:=isaac` fails with "libgxf_*.so not found", the GXF library paths are not in `LD_LIBRARY_PATH`. Re-source the setup files:
   ```bash

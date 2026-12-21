@@ -6,10 +6,9 @@ with the `reflective_pose_detector` package in the commit after `486bf5b`.
 Kept for the reasoning: if a point cloud map is ever wanted again, the
 anchored-origin argument and the GLIM findings still apply.
 **Date**: 2026-08-11
-**Phase docs**: [3-indoor-b-indoor-mapping.md](../roadmaps/3-indoor-b-indoor-mapping.md),
-[3-indoor-localization.md](../roadmaps/3-indoor-localization.md)
+**Phase docs**: [issue #25](https://github.com/NEWSLabNTU/2026-ntu-lsa/issues/25)
 **Related**: [lidar_marker_localization.md](../research/lidar_marker_localization.md),
-[2026-07-27-indoor-artag-localization-design.md](../superpowers/specs/2026-07-27-indoor-artag-localization-design.md)
+[indoor-artag-localization.md](indoor-artag-localization.md)
 
 ---
 
@@ -119,7 +118,7 @@ runtime as a localization problem rather than an infrastructure problem. Mitigat
 - Mark its floor footprint so displacement is visible on inspection.
 - Record a session stamp with the map, mirroring the staleness warning already
   designed for the tag map in
-  [3-indoor-localization.md](../roadmaps/3-indoor-localization.md).
+  [issue #25](https://github.com/NEWSLabNTU/2026-ntu-lsa/issues/25).
 
 ---
 
@@ -360,7 +359,7 @@ no-GNSS launch path without simultaneously debugging a detector.
 
 **Stage 1 — board pose initializer node.** Designed in
 [reflective_pose_detector.md](../../src/localization/reflective_pose_detector/docs/design/reflective_pose_detector.md), tracked in
-[3-indoor-e-board-initializer.md](../roadmaps/3-indoor-e-board-initializer.md).
+[issue #25](https://github.com/NEWSLabNTU/2026-ntu-lsa/issues/25).
 Detect the board in the current scan, compute the vehicle pose, call
 `/localization/initialize` with a `PoseWithCovarianceStamped`:
 
@@ -442,7 +441,7 @@ required to break the symmetry.
   `logging_simulation` replay, with no GNSS in the pipeline.
 - NDT degeneracy is characterised per corridor and handed to sub-phase C as tag
   placement guidance, per
-  [3-indoor-b-indoor-mapping.md](../roadmaps/3-indoor-b-indoor-mapping.md).
+  [issue #25](https://github.com/NEWSLabNTU/2026-ntu-lsa/issues/25).
 
 ---
 

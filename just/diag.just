@@ -1,7 +1,7 @@
 # Diagnostic graph: inspect it, and inject faults into it
 #
 # Phase 4-O sub-phase O-F. Full context in
-# docs/roadmaps/4-diagnostics-observability.md.
+# docs/design/diagnostics-and-mrm-visualization.md.
 #
 # Recipes here run from the REPO ROOT, not from just/. Without this a module
 # recipe runs with its cwd set to this directory and every ./scripts/... path

@@ -3,7 +3,7 @@
 # Where it came from: the NDT-tracked path of the 2026-09-24 clockwise loop,
 # a hand-driven lap of the aisle ring around the central block, replayed
 # 2026-10-02 from the board cold start (log/indoor-test/loop_cw_path.csv,
-# 1305 poses, 78 m, no jumps; docs/roadmaps/8-autonomous-driving.md, L1).
+# 1305 poses, 78 m, no jumps; issue #33, L1).
 # Decimated to 0.5 m spacing, the stationary tail dropped, smoothed with a
 # 5-point wrap-around moving average, and closed: first point repeated last.
 #

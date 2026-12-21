@@ -1,12 +1,9 @@
 # Control testing: the first supervised autonomous drive
 
-Procedure for Phase 8 ([roadmap](../roadmaps/8-autonomous-driving.md)): Autoware
-driving the cart along a route in the Ming-Da basement at crawl speed, with a
-driver aboard. It was written before the first run. On 2026-10-22, with the VCU
-back, the cart-side pieces were checked one by one (V1, V2, entering and leaving
-AUTO; progress in [Phase 9](../roadmaps/9-mingda-autonomous-driving.md)); the
-drive itself, and engaging with Autoware, have not run. Every step marked
-*unverified* is a claim read from the code, and the first run is what checks it.
+The procedure for a supervised drive in the Ming-Da basement, with a driver aboard.
+It was written before the first run of 2026-10-28; a complete autonomous lap followed
+on 2026-11-10. Steps still marked *unverified* come from reading the code. Open work:
+[driving stack and safety](https://github.com/NEWSLabNTU/2026-ntu-lsa/issues/33), [the Ming-Da site](https://github.com/NEWSLabNTU/2026-ntu-lsa/issues/34).
 
 ## Roles
 
@@ -21,13 +18,13 @@ drive itself, and engaging with Autoware, have not run. Every step marked
 ## Before the day
 
 1. The VCU is back and `VCU_EXPECTED=1 scripts/check/vehicle.sh` passes.
-2. Phase 8 V1: the VCU accepts command frames with checksum 0. Answered yes on
+2. The VCU accepts command frames with checksum 0. Answered yes on
    2026-10-22; if the VCU firmware changes, ask again, because a cart that
    ignores every command makes nothing else here mean anything.
 3. The drivable lanelet exists in `data/basement-indoor/lanelet2_map.osm`
-   (Phase 8, M1).
+  .
 4. The planning simulator scenario on that map passes route, engage and MRM stop
-   (Phase 8, M2).
+  .
 
 ## Pre-drive checks, cart stationary
 
@@ -38,7 +35,7 @@ which is the quickest way to answer "does the VCU agree" at any step below.
 1. Physical e-stop: locate it, press it, confirm the VCU reports it
    (the interface logs the hardware e-stop as a safety brake; `vcu-status`
    shows `estop=Pressed`).
-2. Steering sign (Phase 8, V2): with the interface running, put the cart in AUTO
+2. Steering sign: with the interface running, put the cart in AUTO
    (brake held + dashboard button), stationary, and with the keyboard controller
    command left: the wheels and the steering wheel turn left. The EPS follows
    commands only in AUTO, so in manual this check shows nothing. Passed on
@@ -48,16 +45,16 @@ which is the quickest way to answer "does the VCU agree" at any step below.
    wheels.
 3. Speed report: push the cart a metre, `ros2 topic echo
    /vehicle/status/velocity_status` shows a positive speed, and a negative one
-   in reverse (Phase 8, L5).
+   in reverse.
 
 ## Bring-up
 
 ```bash
-just up @basement
+just up @mingda-loop
 ```
 
-This is `just up` with `config/launch/basement.args`: the board initializer, the basement map, no GNSS,
-perception off and planning defaulting to 1.0 m/s. **With perception off there
+This is `just up` with `config/launch/mingda-loop.args`: the board initializer, the Ming-Da map, no GNSS,
+perception off and planning defaulting to 2.0 m/s, with lower limits in the lanes. **With perception off there
 is no obstacle detection.** The driver is the obstacle detector.
 
 Then:
@@ -107,7 +104,7 @@ into the narrow stretch under the hanging board. Do not improvise goals on the
 cart: `python3 scripts/testing/sim_loop_drive.py --check-only` checks an edited
 file against the lane offline.
 
-On the desk first, every time the lane or the goals change (Phase 8, M6):
+On the desk first, every time the lane or the goals change:
 
 ```bash
 just sim planning @sim-mingda-loop     # planning sim, loop lane, slow_indoor preset
@@ -144,8 +141,7 @@ footprint pokes a few cm past the drivable area (no velocity factor names it).
 Each leg starts from a stop on a new route, which is when Autoware's start
 planner may plan a back-out. Under `slow_indoor` it cannot: backward start
 search, backward-arc parking and both freespace planners are off, because the
-cart has no rear obstacle detection and its reverse speed sign is unchecked
-(Phase 8, L5). A cart stopped well off the lane heading may then find no
+cart has no rear obstacle detection and its reverse speed sign is unchecked. A cart stopped well off the lane heading may then find no
 forward pull-out and hold; the driver straightens it by hand.
 
 ## Stopping
@@ -154,12 +150,23 @@ forward pull-out and hold; the driver straightens it by hand.
 |---|---|
 | Anything unexpected | Driver takes over: brake or steer. That breaks unanimity and the interface stops commanding. |
 | Driver cannot reach the controls | Physical e-stop. |
-| Operator sees a problem | Software e-stop: the teleop GUI's button on `/vehicle/emergency_stop`. It now holds until released even while Autoware keeps publishing (Phase 8, S1). |
+| Operator sees a problem | Software e-stop: the teleop GUI's button on `/vehicle/emergency_stop`. It now holds until released even while Autoware keeps publishing. |
 | End of run | Operator: `/api/operation_mode/change_to_stop`, then the driver leaves AUTO: brake held + dashboard AUTO button. Autoware's own disengage does not take the cart out of AUTO. |
 
-**Known weakness:** the VCU does not brake below 1.2 m/s2 (Phase 8, S3), so
-gentle planner stops and Autoware's comfortable-stop MRM may coast. Keep speeds
-at the 1.0 m/s default until S3 is measured.
+**Known weakness:** the VCU does not brake below 1.2 m/s2 ([#33](https://github.com/NEWSLabNTU/2026-ntu-lsa/issues/33)), so
+gentle planner stops and Autoware's comfortable-stop MRM may coast. Until braking
+is measured, keep speeds low (`planning_speed_limit:=1.0`).
+
+## If the cart stops or surges without a reason
+
+- **It stops briefly in a narrow place and nothing is logged.** `path_optimizer` sets
+  the speed to zero when the cart's outline leaves the drivable area, and publishes no
+  planning factor for it. The only trace is the "outside drivable area" wall in RViz.
+  Widen the lane there; `slow_indoor` also widens the drivable area by 0.1 m on curves.
+- **It surges and brakes in a slow lane.** The interface's `min_speed_mps` is above the
+  lane's limit. The cart drives to the floor, Autoware commands a deceleration, and any
+  deceleration over 0.2 m/s² cuts the motor. Keep the floor below every lane limit
+  (0.8 m/s is just below 3 km/h).
 
 ## Record everything
 

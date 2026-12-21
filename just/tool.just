@@ -131,7 +131,7 @@ board-check *OPTS="":
     exec scripts/testing/board_check.sh "$SOURCE" "$SCENARIO" "$RVIZ" "$DURATION" "$BAG" "${CHECK[@]}"
 
 # ============================================================================
-# Ming-Da rehearsal (docs/handover/2026-10-22-mingda-rehearsal.md). All three run
+# Ming-Da rehearsal (issue #34). All three run
 # on the MASTER, in a terminal, with `just up @mingda` up; none engages.
 
 # Where does the planning chain stop? Sets the route to the Ming-Da goal

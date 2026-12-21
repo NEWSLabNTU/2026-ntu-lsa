@@ -12,8 +12,6 @@ maps are downloaded.
 | basement (indoor) | `data/basement-indoor` |
 | Ming-Da basement (indoor) | `data/mingda-basement` |
 
-The 華夏科大 campus map is planned and does not exist yet.
-
 ## Preparing map data
 
 Point clouds are committed compressed, as `pointcloud_map.pcd.zst` (zstd -19),
@@ -156,3 +154,11 @@ just up map_path:=./data/ntu-campus-planning/r03
 
 To use saved start spots on a new map, see
 [operating.md](operating.md#saved-start-spots).
+
+## Local maps: store the lane bounds reversed
+
+Autoware loads a map with `projector_type: Local` with every lanelet reversed, unless
+its left and right bounds are stored in the opposite direction. The loader puts all
+points at (0, 0) first, and lanelet2 then flips the bounds. `centerline_to_lanelet`
+writes them reversed for this reason. A lane drawn by hand in the direction of travel
+will point backwards on the cart. Maps with MGRS coordinates are not affected.

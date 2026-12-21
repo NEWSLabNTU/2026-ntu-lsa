@@ -291,3 +291,20 @@ still handle old orin bags.
 
 More detail (time sync, the systemd unit, checking a merged bag):
 [multi-machine.md](multi-machine.md#recording).
+
+## Damaged bags
+
+`ros2 bag info` reads only `metadata.yaml`, so it shows a truncated bag as healthy.
+Check the data itself:
+
+```bash
+sqlite3 <bag>/<file>.db3 'PRAGMA quick_check;'     # "ok" when intact
+```
+
+If `metadata.yaml` is empty or missing, or `ros2 bag info` says
+`first invalid key: "version"`, the recorder was stopped before it finished. The
+messages are intact; write the metadata again:
+
+```bash
+rm -f <bag>/metadata.yaml && ros2 bag reindex <bag>
+```

@@ -181,6 +181,17 @@ just service doctor-orin   # the orin
 | the cart never localizes | check the initial pose; try `pose_source:=ndt` as a control run |
 | no speed report (`/vehicle/status/velocity_status` silent) | is the orin up? is the cart powered on? `just can vcu-status` |
 | no camera from the ZED | on the orin: `sudo service zed_x_daemon restart`, wait 25 s, then `just down` and `just up` |
+| `just up` says active, but RViz stays empty | "active" means the service started, not that it stayed up. Run `systemctl --user status golfcart-launch.service` twice: a new `Main PID` each time means it is restarting ([#51](https://github.com/NEWSLabNTU/2026-ntu-lsa/issues/51) is one cause) |
+| every node exits at once with `failed to create domain` | the network buffer limits are too low; see [setup.md](setup.md#updating) |
+| localization looks wrong in RViz but the score is good | check RViz's fixed frame and that the map display is on before moving the pose |
+| no trajectory after setting a goal | the cart must stand inside the first lane of the route |
 
-Known open problems: [roadblocks.md](roadblocks.md). Deeper troubleshooting:
+These errors are normal: `vehicle_interface` reports missing frames while the cart is
+switched off, `gyro_odometer` complains until speed and IMU data arrive, and
+`net_monitor` says `No data monitored: greengrass`.
+
+Three settings limit speed, and the lowest wins: `planning_speed_limit:=` (the start
+value), each lane's limit in the map, and the vehicle interface's `max_speed_mps`.
+
+Known open problems are [GitHub issues](https://github.com/NEWSLabNTU/2026-ntu-lsa/issues). Deeper troubleshooting:
 [multi-machine.md](multi-machine.md#troubleshooting).

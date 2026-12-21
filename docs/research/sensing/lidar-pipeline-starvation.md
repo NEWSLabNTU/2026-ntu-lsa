@@ -6,7 +6,7 @@ play_launch bundles `2026-08-25_16-45-52` (isolated) and `2026-08-25_17-33-40`
 artifact of the container-mode change being tested that afternoon.
 
 **Investigates**: the two rate observations left open in
-[roadblocks.md](../../roadblocks.md#sensor-status-observed-2026-08-10), plus the
+the sensor status notes of 2026-08-10, plus the
 symptom that the point cloud is partially missing in RViz.
 
 Answer up front: **two faults on one topic.** A is a QoS mismatch that denies
@@ -80,8 +80,7 @@ Two things can still produce the warning, and they need different fixes:
    evidence of anything: the vehicle's version of that file is committed as
    `e41e16f` and pinned since `a7baa23`. The divergence was in a **local
    submodule working tree** sitting one commit behind the pin, not on the
-   vehicle. See the note in
-   [known-config-defects.md](../../known-config-defects.md#not-defects).
+   vehicle.
 
 **Check first, it costs nothing:**
 

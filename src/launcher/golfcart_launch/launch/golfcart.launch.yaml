@@ -216,7 +216,7 @@ launch:
 # that would justify moving it, and two of its three CUDA nodes are new code on
 # the path that decides what NDT sees. The switch exists so the question can be
 # answered on the vehicle rather than argued about; see
-# docs/roadmaps/5-gpu-localization-preprocessing.md.
+# docs/design/cuda-pipeline-data-flow.md.
 #
 # Only fully GPU-resident when pointcloud_backend is also cuda, since that is
 # what puts the concatenated cloud on the blackboard for it to read.
@@ -272,7 +272,7 @@ launch:
 #
 # Re-measure on the Orin before assuming the number still holds: the per-frame
 # path already improved 10x there and the align path may have moved with it.
-# See docs/handover/2026-08-30-cuda-pipeline-to-orin.md.
+# See issue #33.
 - arg:
     name: pose_source
     default: "cuda_ndt"
@@ -302,7 +302,7 @@ launch:
 #   just run "pose_initializer:=board map_path:=./data/basement-indoor use_gnss:=false"
 #
 # Composes with ndt and cuda_ndt alike, which is why it is not a pose_source
-# value. See golfcart_autoware.launch.xml and docs/roadmaps/7-reflective-board-cold-start.md.
+# value. See golfcart_autoware.launch.xml and issue #32.
 - arg:
     name: pose_initializer
     default: "gnss"
@@ -777,7 +777,7 @@ launch:
 # scripts/recording/record_unit_exec.sh, topic lists in config/recording/).
 # Recording deliberately no longer shares play_launch's process tree: as a
 # play_launch child, every multi-gigabyte bag stopped from the foreground came
-# out with a 0-byte metadata.yaml (docs/roadblocks.md). Outside that tree,
+# out with a 0-byte metadata.yaml. Outside that tree,
 # play_launch's shutdown cannot reach the recorder at all. Do not re-add a
 # recorder here.
 

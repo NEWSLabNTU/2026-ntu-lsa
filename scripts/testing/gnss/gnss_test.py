@@ -21,7 +21,7 @@ The chain fails from the bottom up, so the diagnosis follows it in that order:
 no satellites gives a position-less GGA, a position-less GGA makes a network
 VRS caster hang up, and a caster that hung up delivers no RTCM. Reporting "0
 RTCM" without that context sends people looking at the network when the real
-answer is a roof. See docs/handover/2026-09-21-f9p-ntrip-bringup.md.
+answer is a roof. See issue #39.
 
 Exit codes are meant for CI and for a human in a hurry:
 

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Force diagnostic leaves to a chosen level, to exercise the fault path.
 
-Phase 4-O sub-phase O-F. See docs/roadmaps/4-diagnostics-observability.md.
+Phase 4-O sub-phase O-F. See docs/design/diagnostics-and-mrm-visualization.md.
 
-This is what ROADMAP Phase 4 Track A item 3 needs ("test system behavior when
+This is what the emergency-stop tests need ("test system behavior when
 individual sensors drop out, ensure MRM activates correctly"). Unplugging a
 sensor is slower, less repeatable, and cannot produce a LATENT_FAULT or a
 WARN-then-ERROR sequence on demand.

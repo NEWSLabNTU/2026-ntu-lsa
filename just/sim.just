@@ -115,7 +115,7 @@ cameras-feed:
 cameras-configs:
     ./scripts/sim/cameras.sh configs
 
-# The NVJPG capacity check from docs/roadmaps/2-camera-image-pipeline.md
+# The NVJPG capacity check from docs/design/camera_image_pipeline.md
 # sub-phase A. On the Advantech it is the real answer; anywhere else it measures
 # CPU jpegenc and says so. A blank line separates this from the doc comment
 # below, because just takes only the LAST contiguous comment block as the

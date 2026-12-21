@@ -212,7 +212,7 @@ Sketch of the proposed formal safety design. This is the roadmap, not the case i
 
 Top claim (concretion of "the golf cart is safe"):
 
-> *The golf cart, operating autonomously on the 華夏科大 campus ODD with a human safety
+> *The golf cart, operating autonomously on the campus ODD with a human safety
 > supervisor, does not cause harm to persons or property, and reaches a Minimal Risk
 > Condition whenever operation cannot continue safely.*
 

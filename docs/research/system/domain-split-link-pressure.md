@@ -255,7 +255,7 @@ on the wire; the master's own stack is unaffected (166 nodes, VLP-32C 10 Hz,
 cameras 30 Hz with `camera_info`).
 
 Two failures on the way that were not the split, both recorded in
-`docs/roadblocks.md`: the Advantech's installed units still carried
+[#51](https://github.com/NEWSLabNTU/2026-ntu-lsa/issues/51): the Advantech's installed units still carried
 `Requires=iox-roudi.service` from before the iceoryx removal, and the orin's
 `net.core.wmem_max` was 212992 so CycloneDDS refused the 16 MB
 `SocketSendBufferSize` that `c228d87` added and created no participant at all

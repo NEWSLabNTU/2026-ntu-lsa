@@ -31,7 +31,7 @@ just sim logging "vehicle_model:=sample_vehicle \
 Measured that way on an AGX Orin, at equal throughput, `cuda` moves about a
 quarter of a core off `pointcloud_container` and puts about a third of the GPU
 and half a watt on instead. Numbers and caveats in
-[docs/handover/2026-08-30-cuda-ndt-on-orin.md](../../../docs/handover/2026-08-30-cuda-ndt-on-orin.md).
+[cuda-pipeline-data-flow.md](../../../docs/design/cuda-pipeline-data-flow.md).
 
 Note this kit preprocesses **three** Velodynes; the golf cart preprocesses one,
 because the Seyond publishes `PointXYZIRC` with no per-point time and cannot be

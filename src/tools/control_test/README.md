@@ -151,5 +151,5 @@ ros2 launch control_test keyboard_control.launch.xml
 
 ## See also
 
-- [Vehicle interface README](../golfcart_vehicle_launch/golfcart_vehicle_interface/README.md) — protocol, FSM, topics, parameters.
-- [`docs/roadmaps/2-vehicle-interface-testing.md`](../../../docs/roadmaps/2-vehicle-interface-testing.md) — test phase doc covering CAN-level + ROS-level tools.
+- [Vehicle interface README](../../vehicle/golfcart_vehicle_launch/golfcart_vehicle_interface/README.md) — protocol, FSM, topics, parameters.
+- [issue #22](https://github.com/NEWSLabNTU/2026-ntu-lsa/issues/22) — the vehicle interface work, with the open test items.

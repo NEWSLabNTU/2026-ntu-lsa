@@ -52,7 +52,7 @@ and tears the orin down from a bash `EXIT INT TERM` trap. Two problems:
   trapping INT/TERM too, but SIGKILL and shell death still leak through to the
   orin's ~42 s watchdog. systemd's `ExecStopPost` runs on *every* stop path,
   including crashes.
-- **Large master bags lose their `metadata.yaml`** (docs/roadblocks.md):
+- **Large master bags lose their `metadata.yaml`**:
   play_launch's stop grace period is shorter than a multi-gigabyte flush, so
   the recorder is killed mid-finalize and leaves a 0-byte metadata file. The
   orin side does not have this problem precisely because systemd stops it with
@@ -176,7 +176,7 @@ KillMode=control-group
 KillSignal=SIGINT
 # Sized for a multi-gigabyte bag flush. 30s (the orin's value) is enough for a
 # 300 MB ZED bag but not for the master's 2+ GB bags, whose metadata.yaml was
-# left 0 bytes (docs/roadblocks.md). This is the fix for that roadblock.
+# left 0 bytes. This is the fix for that roadblock.
 TimeoutStopSec=180
 Restart=no
 

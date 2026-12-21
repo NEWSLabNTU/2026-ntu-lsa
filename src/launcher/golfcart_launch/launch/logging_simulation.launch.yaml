@@ -79,7 +79,7 @@ launch:
 # same container, and they are useful independently. Not derived from use_cuda
 # either, because this stage was measured at ~19% of a core on an AGX Orin and
 # is not obviously worth moving; see
-# docs/roadmaps/5-gpu-localization-preprocessing.md.
+# docs/design/cuda-pipeline-data-flow.md.
 #
 # Only fully GPU-resident when pointcloud_backend is also cuda, since that is
 # what puts the concatenated cloud on the blackboard.

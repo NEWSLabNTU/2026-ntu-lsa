@@ -1,4 +1,4 @@
-# The cart in the NTU twin on Isaac Sim (Phase 10, docs/roadmaps/10-isaac-twin-demo.md)
+# The cart in the NTU twin on Isaac Sim (Phase 10, issue #35)
 #
 # Host settings (TWIN_SWB, ISAAC_ROOT, TWIN_MAP, TWIN_DOMAIN, TWIN_DISPLAY, ...) come from the
 # environment or config/twin.env: scripts/twin/twin.sh lists them.

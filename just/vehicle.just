@@ -82,7 +82,7 @@ control-circle:
 
 # Phase 8 V4 system identification, run on the orin WITHOUT the stack (the
 # stack's vehicle_cmd_gate would also publish control_cmd). Procedure in
-# scripts/testing/sysid/sysid_record.sh's header and docs/roadmaps/8.
+# scripts/testing/sysid/sysid_record.sh's header; issue #33.
 
 # Record a sysid bag plus candump. CAN_HOST: auto | local | orin | none
 sysid-record NAME CAN_HOST="auto":

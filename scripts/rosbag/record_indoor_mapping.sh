@@ -6,7 +6,7 @@
 #   * Phase 3C tag-map bootstrap        -> Lanelet2 tags  (cameras)
 #
 # See docs/design/indoor_pcd_mapping_reflector_anchor.md §6.1 and
-# docs/roadmaps/3-indoor-b-indoor-mapping.md.
+# issue #25.
 #
 # What this adds over `just bag record` is the pre-drive checklist and the bag
 # name, nothing else. The topics are this host's config/recording list, via

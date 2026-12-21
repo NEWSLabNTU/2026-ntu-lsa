@@ -17,7 +17,7 @@
 # not a fault. The receiver needs satellites before a network VRS will send
 # corrections, because it places its virtual base from the position in the GGA
 # the client uplinks. Full reasoning, and the indoor run this was written
-# against, in docs/handover/2026-09-21-f9p-ntrip-bringup.md.
+# against, in issue #39.
 #
 # The exit code is deliberately not swallowed, so `just` prints its own
 # "Recipe `test` failed with exit code 2" under the verdict. Read the verdict,

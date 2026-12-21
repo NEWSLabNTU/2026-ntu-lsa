@@ -1,7 +1,7 @@
 // ArUco Indoor Localizer — design document
 // Build: typst compile docs/design/aruco-localizer-design.typ
 //
-// Companion: docs/superpowers/specs/2026-08-10-aruco-indoor-localizer-design.md
+// Companion: docs/design/aruco-indoor-localizer.md
 // carries the operational detail — failure table, test plan, phase breakdown.
 
 #set page(width: 210mm, height: 297mm, margin: (x: 20mm, y: 18mm),

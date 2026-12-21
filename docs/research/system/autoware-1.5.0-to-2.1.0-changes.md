@@ -2,7 +2,7 @@
 
 Two halves: what changed in Autoware itself, then what that does to the golf
 cart's own interfaces (launch arguments, files, commands). The work plan is
-[roadmap 11](../../roadmaps/11-autoware-2.1.0-migration.md); this page is the
+[roadmap 11](https://github.com/NEWSLabNTU/2026-ntu-lsa/issues/36); this page is the
 reference it draws on.
 
 **State:** the version switch, the per-version workspaces and `just build`,

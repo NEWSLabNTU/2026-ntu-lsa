@@ -4,7 +4,7 @@
 # bandwidth, and whether both topics deliver in either startup order.
 #
 # Phase 4-O check O-A2, the rosbridge-or-rclpy decision. See
-# docs/roadmaps/4-diagnostics-observability.md.
+# docs/design/diagnostics-and-mrm-visualization.md.
 #
 # The point is not that rosbridge works. It is that O-A found the two graph
 # topics disagree on QoS, and a subscriber applying one profile to both silently

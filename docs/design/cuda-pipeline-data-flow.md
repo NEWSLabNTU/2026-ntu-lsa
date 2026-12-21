@@ -126,6 +126,6 @@ boundary, not about CUDA.
 
 | | |
 |---|---|
-| `pointcloud_backend:=cuda` | measured on the Orin: −23.7 points of container CPU, +33 points of GPU, +465 mW, equal throughput. See [the Orin handover](../handover/2026-08-30-cuda-ndt-on-orin.md). |
-| `localization_pointcloud_backend:=cuda` | **correctness verified, speed never measured.** The CPU chain is ~19% of a core; the CUDA one has not been timed and could be slower. See [phase 5](../roadmaps/5-gpu-localization-preprocessing.md). |
+| `pointcloud_backend:=cuda` | measured on the Orin: −23.7 points of container CPU, +33 points of GPU, +465 mW, equal throughput. See [the Orin handover](cuda-pipeline-data-flow.md). |
+| `localization_pointcloud_backend:=cuda` | measured as a whole stack on the Orin, 2026-08-31, Autoware's sample bag: with sensing on CUDA in both arms, system CPU went from 62.9% to 60.6%, at the edge of what the measurement resolves; NVTL (3.108, 3.106) and NDT time (27.1, 28.3 ms) did not change. No reason to change the `cpu` default. The filters were not timed one by one, nor on the cart's two LiDARs. |
 | `pose_source:=cuda_ndt` | measured: 30.7 ms per frame against Autoware's 47.0, 3 cm RMSE, 9.0 s initialisation. |

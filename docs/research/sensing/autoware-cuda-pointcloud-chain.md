@@ -376,7 +376,7 @@ Unchanged in order, sharpened in content:
    `intensity`, `return_type`, `channel`
    (`autoware_pointcloud_preprocessor/src/utility/memory.cpp`). So the cloud is
    rejected by every preprocessing node today, independently of the timestamp
-   question. Three string literals. See docs/roadmaps/6-robinw-localization.md, R0-a.
+   question. Three string literals. See issue #31, R0-a.
 
    Until that conversion exists the branch cannot be distortion-corrected by any
    means, which is a localization accuracy problem today, not a GPU problem, and

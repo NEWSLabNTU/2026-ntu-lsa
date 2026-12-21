@@ -48,8 +48,8 @@ value, which is exactly the thing that can still be wrong.
 ### 2.3 §3.1's headline justification is unverified — settle it before building on it
 
 Design §3.1 presents `TimeoutStopSec=180` as *the fix* for the 0-byte
-`metadata.yaml` roadblock. `docs/roadblocks.md:121` states the cause is
-**play_launch's** shutdown grace, not the supervisor's. If roadblocks.md is
+`metadata.yaml` roadblock. The defect list of the time stated the cause is
+**play_launch's** shutdown grace, not the supervisor's. If that list is
 right, the systemd timeout is inert: systemd sends SIGINT to play_launch, and
 play_launch still kills the recorder on its own schedule.
 
@@ -142,7 +142,7 @@ place to look next.
 Caveat: the control used `setsid` + `kill -INT -<pgid>`, not a real terminal —
 faithful in signal delivery, but with no controlling tty.
 
-**Actions taken**: `docs/roadblocks.md` corrected — its root-cause sentence
+**Actions taken**: the defect list corrected — its root-cause sentence
 attributed the failure to a shutdown grace shorter than a multi-gigabyte flush,
 which the control arm disproves at equal size. §3.1's `TimeoutStopSec` comment
 should be reworded before Phase 1 lands, since it claims a mechanism that never

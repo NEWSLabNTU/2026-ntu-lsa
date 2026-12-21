@@ -1,9 +1,9 @@
 # Indoor AR-Tag + NDT Localization — Design
 
 **Status**: Sections 1–2 approved and current. **Sections 3–10 superseded** by
-[2026-08-10-aruco-indoor-localizer-design.md](2026-08-10-aruco-indoor-localizer-design.md).
+[aruco-indoor-localizer.md](aruco-indoor-localizer.md).
 **Date**: 2026-07-27
-**Phase docs**: [3-indoor-localization.md](../../roadmaps/3-indoor-localization.md)
+**Phase docs**: [issue #25](https://github.com/NEWSLabNTU/2026-ntu-lsa/issues/25)
 
 > **Read this first.** Sections 3–10 below were written on the assumption that
 > `autoware_ar_tag_based_localizer` could be reused unmodified. Reading that
@@ -115,7 +115,7 @@ identity intrinsics, tag-derived poses are not degraded — they are meaningless
 - Correct optical-frame convention (z forward, x right, y down) with the
   body→optical rotation explicit, not folded into a yaw guess.
 
-This is the same calibration work as [ROADMAP.md](../../ROADMAP.md) Phase 3
+This is the same calibration work as the original roadmap's Phase 3
 Track A (LCTK LiDAR-camera calibration): the three cameras in scope are the
 TIER IV GMSL units that track targets. Do it once there. What this design adds
 is the AR-tag-specific requirements above — numeric acceptance criteria, optical
@@ -130,7 +130,7 @@ frame convention, and fixed-exposure profiles.
   anywhere in the pipeline, seeded by a manual RViz pose.
 
 Note the inherited blocker: NDT needs vehicle velocity, which comes from the
-Turing Drive DBW package. Per ROADMAP.md that package is undelivered and the
+Turing Drive DBW package. Per the original roadmap that package is undelivered and the
 vehicle interface currently runs stubs (`velocity_report.py` publishes zeros).
 Indoor localization cannot be validated until that lands. This is a
 pre-existing critical-path blocker, not one introduced by this design.
@@ -529,7 +529,7 @@ what indoor autonomy actually needs.
 | Bad camera calibration | Systematic tag-vs-NDT offset that grows with range | Caught by sub-project A acceptance gates before D runs. If it reaches D, the range-correlated signature identifies it. |
 | Systematic tag-vs-NDT disagreement across many tags | Diagnostics aggregate | Indicates a bad tag map from C, not a runtime fault. Re-run the bootstrap drive. |
 | Bad cold-start init (wrong local minimum) | NDT score low after alignment | ALIGNING timeout → retry → manual RViz fallback. Quality gates in 4.2 make this rare. |
-| No vehicle velocity (DBW stubs) | Zero twist from `velocity_report.py` | Pre-existing blocker. NDT cannot be validated at all. Owned by ROADMAP Phase 2 Track B. |
+| No vehicle velocity (DBW stubs) | Zero twist from `velocity_report.py` | Pre-existing blocker. NDT cannot be validated at all. Owned by [#22](https://github.com/NEWSLabNTU/2026-ntu-lsa/issues/22) Track B. |
 
 ---
 

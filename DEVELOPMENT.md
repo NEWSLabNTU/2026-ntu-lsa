@@ -144,7 +144,6 @@ just can record / just can decode      # raw CAN (record writes a session, docs/
 ├── setup/           # ./setup.sh: the installer and its step registry
 ├── data/            # maps and models (not in git)
 ├── docs/            # design notes, guides, roadmaps, research
-└── ROADMAP.md
 ```
 
 ## config/ and scripts/env.sh

@@ -49,7 +49,7 @@ Caveats that matter: p95 is still 1.6x worse than the VLP-32C's, 0.210 against
 0.131, so this is median parity and not tail parity; and an equally-surveyed
 VLP-32C reaches 0.053, so the claim is parity with the bar as deployed rather
 than superiority. Full table in
-[the phase roadmap](../../roadmaps/6-robinw-localization.md), section R7-X.
+[the phase roadmap](https://github.com/NEWSLabNTU/2026-ntu-lsa/issues/31), section R7-X.
 
 ## Scope: one forward sensor
 

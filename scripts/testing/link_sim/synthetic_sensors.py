@@ -35,7 +35,7 @@ MASTER
                                                sensor_msgs/CompressedImage, 30 Hz
       TIER IV GMSL via gscam, 1920x1280 at 30 fps (config/camera_*.yaml),
       JPEG quality 90 4:2:0: 250-400 kB/frame, ~9 MB/s per camera
-      (docs/roadmaps/2-camera-image-pipeline.md). 300 kB here.
+      (docs/design/camera_image_pipeline.md). 300 kB here.
   /sensing/camera/{left,right,rear}/camera_info CameraInfo, 30 Hz
   /vehicle/status/velocity_status              VelocityReport, 50 Hz
   /vehicle/status/steering_status              SteeringReport, 50 Hz

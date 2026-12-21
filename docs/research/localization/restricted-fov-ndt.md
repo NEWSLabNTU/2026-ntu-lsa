@@ -514,7 +514,7 @@ should not be read as parity.
 
 Tuning is exhausted and the gap survives it. That points the remaining work at
 **estimator structure rather than parameters** — the R4 items in
-[the phase roadmap](../../roadmaps/6-robinw-localization.md): a different
+[the phase roadmap](https://github.com/NEWSLabNTU/2026-ntu-lsa/issues/31): a different
 matcher, a degeneracy-aware update, or a sliding-window estimator that can use a
 direction observed one second later. None of those is a sweep.
 

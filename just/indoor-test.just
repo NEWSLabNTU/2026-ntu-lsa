@@ -1,6 +1,6 @@
 # Indoor cold-start replay: the reflective board seeds NDT, no GNSS.
 #
-# D1a of docs/roadmaps/7-reflective-board-cold-start.md. Run these in order,
+# D1a of issue #32. Run these in order,
 # each in its own terminal (bag, up and rviz stay running):
 #
 #   just indoor-test run         # all four, supervised by GNU parallel

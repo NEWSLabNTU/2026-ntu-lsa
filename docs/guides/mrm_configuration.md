@@ -22,10 +22,10 @@
 > | Localization accuracy check (1.5 m ellipse) | **ACTIVE** in all three. "Change 1" below is not in effect. |
 >
 > Two consequences for the cart. The accuracy check can trigger MRM exactly as
-> described under *Problem*; Phase 8 keeps it and measures first (L1). And the
+> described under *Problem*. And the
 > ROOTS VCU does not brake below 1.2 m/s2, so the comfortable stop's -1.0 m/s2
-> may coast rather than stop (Phase 8, S3). See
-> [docs/roadmaps/8-autonomous-driving.md](../roadmaps/8-autonomous-driving.md).
+> may coast rather than stop . See
+> [issue #33](https://github.com/NEWSLabNTU/2026-ntu-lsa/issues/33).
 
 ## Overview
 
@@ -223,6 +223,25 @@ autoware/src/universe/autoware.universe/
 └── system/mrm_emergency_stop_operator/
     └── config/mrm_emergency_stop_operator.param.yaml
 ```
+
+## What happens after a fault
+
+Measured with `just sim mrm-check`, which forces a localization fault in the planning
+simulator and reads our interface's CAN frames (2026-10-24, seven runs):
+
+| Seconds after the fault | |
+|---|---|
+| 0.13 to 0.18 | `mrm_state` is MRM_OPERATING, behaviour EMERGENCY_STOP |
+| 0.15 to 0.21 | the interface sends a 3.0 m/s² brake and `Veh_Estop` |
+| 1.8 | Autoware's own deceleration ramp reaches -2.0 m/s² |
+
+- A diagnostic fault always gives the emergency stop, never the comfortable one, even
+  with `use_comfortable_stop: true`: both modes depend on the same diagnostics. That is
+  as well, since the VCU does not brake for the comfortable stop's -1.0 m/s².
+- **The cart drives on by itself when the fault clears**, because
+  `use_emergency_holding` is false. Whether to keep that is open in
+  [#33](https://github.com/NEWSLabNTU/2026-ntu-lsa/issues/33). A localization error is held on purpose; see
+  [localization divergence](../design/localization-divergence.md).
 
 ## MRM Handler Parameters
 

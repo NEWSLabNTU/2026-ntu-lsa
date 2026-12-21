@@ -9,7 +9,7 @@
 #   exposes no dmabuf parameter and the .ko contains no dmabuf code at all.
 #   `nvv4l2camerasrc` accepts only V4L2_MEMORY_DMABUF in importer role, so it
 #   cannot open a loopback device on any machine, Jetson included. The
-#   zero-copy capture change in docs/roadmaps/2-camera-image-pipeline.md
+#   zero-copy capture change in docs/design/camera_image_pipeline.md
 #   sub-phase A is therefore NOT testable here and needs a real camera.
 #
 # What it does cover, by machine:

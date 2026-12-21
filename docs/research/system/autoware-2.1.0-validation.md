@@ -3,7 +3,7 @@
 **Date**: 2026-11-17. **Branch**: `autoware-2.1.0` (9b7755f and the commit
 that adds this file). **Where**: the shared development workstation
 (x86_64, RTX 5090), not a cart host. **Roadmap**:
-[11-autoware-2.1.0-migration.md](../../roadmaps/11-autoware-2.1.0-migration.md),
+[issue #36](https://github.com/NEWSLabNTU/2026-ntu-lsa/issues/36),
 step 10.
 
 The question: does the stack run on Autoware 2.1.0, and does it behave like
