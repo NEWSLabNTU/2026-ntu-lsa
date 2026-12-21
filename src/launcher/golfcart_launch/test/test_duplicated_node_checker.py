@@ -24,10 +24,10 @@ PARAM = (
     PKG / 'config' / 'system' / 'duplicated_node_checker'
     / 'duplicated_node_checker.param.yaml'
 )
-# The selected Autoware's copy (scripts/env.sh exports the prefix); the path
-# under autoware_launch is the same in 1.5.0 and 2.1.0.
+# The project's Autoware (scripts/env.sh exports the prefix; `just test`
+# sources it). Without it the comparison below is skipped, not guessed.
 UPSTREAM = Path(
-    os.environ.get('GOLFCART_AUTOWARE_PREFIX', '/opt/autoware/1.5.0'),
+    os.environ.get('GOLFCART_AUTOWARE_PREFIX', '/nonexistent-autoware-prefix'),
     'share/autoware_launch/config/system/'
     'duplicated_node_checker/duplicated_node_checker.param.yaml',
 )

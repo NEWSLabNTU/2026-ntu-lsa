@@ -497,9 +497,9 @@ golfcart_dds_profiles() {
 }
 
 # ── Autoware version ─────────────────────────────────────────────────────────
-# scripts/autoware_version.sh owns the rule (env, config/autoware-version,
-# runtime.conf default) and the per-version paths it exports. Separate so
-# scripts/_env_guard.sh can ask without sourcing all of this file.
+# scripts/autoware_version.sh reads the one release this checkout binds to
+# (versions.yaml) and exports its paths. Separate so scripts/_env_guard.sh can
+# ask without sourcing all of this file.
 # shellcheck source=scripts/autoware_version.sh
 . "${GOLFCART_REPO_ROOT}/scripts/autoware_version.sh"
 
@@ -510,14 +510,15 @@ if [ "${GOLFCART_ENV_RESOLVE_ONLY:-0}" = "1" ]; then
 else
 
 # ── Autoware / ROS 2 ─────────────────────────────────────────────────────────
-# A shell that already sourced ANOTHER Autoware cannot be switched in place:
-# setup.bash only prepends, so both underlays would be on AMENT_PREFIX_PATH and
-# the first match wins per package. Say so rather than build a mix.
+# A shell that already sourced ANOTHER Autoware (one opened before a checkout
+# moved to a new release) cannot be switched in place: setup.bash only
+# prepends, so both underlays would be on AMENT_PREFIX_PATH and the first match
+# wins per package. Say so rather than build a mix.
 case ":${AMENT_PREFIX_PATH:-}:" in
-    *":/opt/autoware/${GOLFCART_AUTOWARE_VERSION}:"*) ;;
+    *":${GOLFCART_AUTOWARE_PREFIX}:"*) ;;
     *":/opt/autoware/"*)
         echo "WARNING: this shell already has another Autoware on AMENT_PREFIX_PATH;" >&2
-        echo "         open a new shell to switch to ${GOLFCART_AUTOWARE_VERSION}." >&2
+        echo "         open a new shell for ${GOLFCART_AUTOWARE_VERSION}." >&2
         ;;
 esac
 if [ -f "${GOLFCART_AUTOWARE_PREFIX}/setup.bash" ]; then
@@ -530,13 +531,12 @@ if [ -f "${GOLFCART_AUTOWARE_PREFIX}/setup.bash" ]; then
     # RViz's dark theme needs only this one line of it.
     export QT_QPA_PLATFORMTHEME="${QT_QPA_PLATFORMTHEME:-qt5ct}"
 else
-    # Fallback: the selected Autoware is not installed
+    # Fallback: the checkout's Autoware is not installed
     if [ "${GOLFCART_ENV_QUIET:-0}" != "1" ]; then
         echo "==========================================" >&2
         echo "WARNING: Autoware ${GOLFCART_AUTOWARE_VERSION} is not installed" >&2
         echo "         (no ${GOLFCART_AUTOWARE_PREFIX}/setup.bash)." >&2
-        echo "         Install it (./setup.sh --only autoware-debian), or pick" >&2
-        echo "         another version in config/autoware-version." >&2
+        echo "         Install it: ./setup.sh --only autoware-debian" >&2
         echo "==========================================" >&2
     fi
 
@@ -799,17 +799,26 @@ if [ -r /etc/nv_tegra_release ] && grep -q '^# R36' /etc/nv_tegra_release && [ -
 fi
 
 # ── Workspace overlay ────────────────────────────────────────────────────────
-# Source this version's workspace if it has been built. local_setup.bash, not
+# Source the workspace if it has been built against this release (the stamp
+# `just build` writes; golfcart_workspace_stale). One built against another
+# release is left out, with a warning: its libraries link the other underlay.
+# local_setup.bash, not
 # setup.bash: setup.bash first replays every underlay that was on
 # COLCON_PREFIX_PATH when colcon last wrote it, and the underlay is chosen
 # above. A workspace once built from a shell holding another Autoware, AutoSDV
 # or the pre-split install/ kept them in that chain, and since a build reads the
 # chain from the environment this file made, every later build wrote them back.
 # install-2.1.0 then loaded 1.5.0's libcuda_blackboard (seen 2026-11-17).
-if [ -f "${GOLFCART_INSTALL_DIR}/local_setup.bash" ]; then
+if _golfcart_stale=$(golfcart_workspace_stale); then
+    if [ "${GOLFCART_ENV_QUIET:-0}" != "1" ]; then
+        echo "WARNING: not sourcing the workspace: ${_golfcart_stale}." >&2
+        echo "         Rebuild it: just clean --yes && just build" >&2
+    fi
+elif [ -f "${GOLFCART_INSTALL_DIR}/local_setup.bash" ]; then
     _golfcart_relax_shell_opts
     source "${GOLFCART_INSTALL_DIR}/local_setup.bash"
     _golfcart_restore_shell_opts
 fi
+unset _golfcart_stale
 
 fi  # GOLFCART_ENV_RESOLVE_ONLY

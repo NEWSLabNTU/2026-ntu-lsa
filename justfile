@@ -65,17 +65,24 @@ checkout:
 setup:
     ./setup.sh
 
-# Build against the selected Autoware (config/autoware-version). --clean wipes first; other flags go to colcon.
+# Build against the Autoware release in versions.yaml. --clean wipes first; other flags go to colcon.
 build *FLAGS="":
     #!/usr/bin/env bash
     set -e
     source "{{justfile_directory()}}/scripts/_env_guard.sh"
-    # --clean wipes this version's workspace first; every other flag goes to
-    # colcon (e.g. `just build --parallel-workers 4 --packages-select foo`).
+    # --clean wipes the workspace first; every other flag goes to colcon
+    # (e.g. `just build --parallel-workers 4 --packages-select foo`).
     COLCON_FLAGS=()
     for f in {{FLAGS}}; do
         if [[ "$f" == --clean ]]; then just clean --yes; else COLCON_FLAGS+=("$f"); fi
     done
+    # A workspace built against another Autoware release cannot be built over:
+    # its CMake caches and installed libraries link the other underlay.
+    if why=$(golfcart_workspace_stale); then
+        echo "build: ${why}." >&2
+        echo "       Start over: just build --clean" >&2
+        exit 1
+    fi
     # Packages a given host cannot build get skipped rather than failing the
     # whole build (scripts/colcon_ignore.sh says which, and why). One list, not
     # one per reason: colcon's --packages-ignore takes the LAST occurrence and
@@ -85,9 +92,9 @@ build *FLAGS="":
     if [[ ${#IGNORE_PKGS[@]} -gt 0 ]]; then
         IGNORE_ARGS=(--packages-ignore "${IGNORE_PKGS[@]}")
     fi
-    # One workspace per Autoware version (scripts/env.sh): build-<ver>/ and
-    # install-<ver>/. A workspace cannot serve two underlays.
-    echo "Building against Autoware ${GOLFCART_AUTOWARE_VERSION} -> ${GOLFCART_INSTALL_DIR#{{justfile_directory()}}/}"
+    echo "Building against Autoware ${GOLFCART_AUTOWARE_VERSION} (${GOLFCART_AUTOWARE_PREFIX})"
+    mkdir -p "${GOLFCART_INSTALL_DIR}"
+    echo "${GOLFCART_AUTOWARE_VERSION}" > "${GOLFCART_INSTALL_DIR}/.autoware-version"
     colcon build \
         --base-paths src \
         --build-base "${GOLFCART_BUILD_DIR}" \
@@ -98,22 +105,18 @@ build *FLAGS="":
         "${COLCON_FLAGS[@]}" \
         --cargo-args --release
 
-# With autoware-localrepo 1.5.0-3 or later this runs autoware-download-models
-# (ARGS pass through, e.g. `--only lidar_centerpoint`); older installs symlink.
-# Download or link the selected Autoware's models into data/autoware_data-<ver> (writable, for TensorRT)
+# Runs the release's autoware-download-models (ARGS pass through, e.g.
+# `--only lidar_centerpoint`).
+# Download or link Autoware's models into data/autoware_data (writable, for TensorRT)
 setup-autoware-data *ARGS:
     ./scripts/setup_autoware_data.sh {{ARGS}}
 
 # Engines are specific to the TensorRT version and the GPU: run on the target
-# board, and again after an Autoware or JetPack upgrade, for each Autoware
-# version the host runs (GOLFCART_AUTOWARE_VERSION=2.1.0 just build-engines);
-# each version has its own data/autoware_data-<ver> and engines. The model set is
-# what perception_preset:=camera_lidar_fusion resolves to under 1.5.0; under
-# 2.1.0 that preset refuses to start, and lidar_only / minimal run CenterPoint
-# tiny alone, with the traffic-light models for use_traffic_light_recognition.
-# Re-derive it with
+# board, and again after an Autoware or JetPack upgrade. The model set:
+# lidar_only and minimal run CenterPoint tiny alone, plus the traffic-light
+# models for use_traffic_light_recognition. Re-derive it with
 #     play_launch resolve golfcart_launch golfcart.launch.yaml \
-#       launch_perception:=true perception_preset:=camera_lidar_fusion -o /tmp/m.yaml
+#       launch_perception:=true -o /tmp/m.yaml
 # shape_estimation has no build_only argument, so it still builds on first use.
 # Compile TensorRT engines ahead of time (minutes; run on the target board)
 build-engines:
@@ -144,16 +147,11 @@ build-engines:
         echo "    (${pkg}: $((SECONDS - start))s)"
     }
 
-    # CenterPoint tiny: the model the lidar_only and minimal presets run. The
-    # layout changed in 2.1.0: 1.5.0 selects it by model_name
-    # (lidar_centerpoint/pts_*_centerpoint_tiny.onnx), 2.1.0 by its directory
-    # (lidar_centerpoint/tiny/pts_*.onnx, ml_package.param.yaml beside them; the
-    # launch file has no model_name). The traffic-light launch files take only
-    # data_path in both, with the same file names under it.
-    case "${GOLFCART_AUTOWARE_VERSION}" in
-        1.*) build autoware_lidar_centerpoint lidar_centerpoint.launch.xml model_name:=centerpoint_tiny ;;
-        *)   build autoware_lidar_centerpoint lidar_centerpoint.launch.xml model_path:="${DATA}/lidar_centerpoint/tiny" ;;
-    esac
+    # CenterPoint tiny: the model the lidar_only and minimal presets run,
+    # selected by its directory (lidar_centerpoint/tiny/pts_*.onnx, with
+    # ml_package.param.yaml beside them). The traffic-light launch files take
+    # only data_path.
+    build autoware_lidar_centerpoint lidar_centerpoint.launch.xml model_path:="${DATA}/lidar_centerpoint/tiny"
     build autoware_traffic_light_classifier car_traffic_light_classifier.launch.xml
     build autoware_traffic_light_classifier pedestrian_traffic_light_classifier.launch.xml
     build autoware_traffic_light_fine_detector traffic_light_fine_detector.launch.xml
@@ -176,20 +174,20 @@ test:
     colcon test-result --test-result-base "${GOLFCART_BUILD_DIR}" --verbose; \
     exit $TEST_EXIT_CODE
 
-# Clean this Autoware version's build (--all: every version; --yes skips the prompt)
+# Clean the build (--all: also the per-version build-*/ install-*/ of older checkouts; --yes skips the prompt)
 clean *FLAGS="":
     #!/usr/bin/env bash
-    # Only the selected version's workspace (scripts/env.sh); another
-    # version's stays. --all removes every version's, and the legacy build/ install/.
+    # build/ install/ log/. --all also removes build-<ver>/ and install-<ver>/,
+    # left by checkouts from when several Autoware releases were selectable.
     source "{{justfile_directory()}}/scripts/_env_guard.sh" >/dev/null
     do_clean() {
         cd "{{justfile_directory()}}"
         if [[ "{{FLAGS}}" == *"--all"* ]]; then
-            rm -rf build install build-*/ install-*/ log
-            echo "Cleaned every version's build artifacts."
+            rm -rf "${GOLFCART_BUILD_DIR}" "${GOLFCART_INSTALL_DIR}" build-*/ install-*/ log
+            echo "Cleaned build artifacts, including older per-version ones."
         else
             rm -rf "${GOLFCART_BUILD_DIR}" "${GOLFCART_INSTALL_DIR}" log
-            echo "Cleaned Autoware ${GOLFCART_AUTOWARE_VERSION}'s build artifacts."
+            echo "Cleaned build artifacts."
         fi
     }
     if [[ "{{FLAGS}}" == *"--yes"* ]] || [[ "{{FLAGS}}" == *"--no-confirm"* ]]; then
@@ -235,15 +233,15 @@ up *ARGS:
     set -uo pipefail
     REPO={{justfile_directory()}}
     "${REPO}/scripts/rmw/ensure.sh" || exit 2
-    # One Autoware version for both hosts: this host's selection
-    # (GOLFCART_AUTOWARE_VERSION, config/autoware-version, runtime.conf), handed
-    # to each unit through .golfcart-launch.env. DiagNodeStatus crosses the link
-    # and changed between versions, so a host that cannot run it stops the start
-    # here, before either unit is touched.
+    # Both hosts must run the same Autoware: DiagNodeStatus crosses the link
+    # and changes between releases. Each checkout names its release in
+    # versions.yaml; version_check.sh checks this host can run it and, given
+    # the master's, that the orin's checkout names the same one. A host that
+    # fails stops the start here, before either unit is touched.
     AW_VER=$(bash -c '. "$1/scripts/autoware_version.sh" >/dev/null && printf %s "$GOLFCART_AUTOWARE_VERSION"' _ "${REPO}") \
-        || { echo "up: cannot resolve the Autoware version" >&2; exit 2; }
+        || { echo "up: cannot read the Autoware release from versions.yaml" >&2; exit 2; }
     echo "up: Autoware ${AW_VER}"
-    "${REPO}/scripts/multi_machine/version_check.sh" "${AW_VER}" >/dev/null || exit 2
+    "${REPO}/scripts/multi_machine/version_check.sh" >/dev/null || exit 2
     # GOLFCART_ON_ORIN replaces on_orin.sh for a test with a fake orin.
     ON_ORIN="${GOLFCART_ON_ORIN:-${REPO}/scripts/multi_machine/on_orin.sh}"
     if [[ "${GOLFCART_USE_ORIN:-1}" == "1" ]]; then
@@ -276,10 +274,10 @@ up *ARGS:
         esac
     done
     EXPANDED=("${UNIT_ARGS[@]}")
-    GOLFCART_AUTOWARE_VERSION="${AW_VER}" just _up-local "${EXPANDED[@]}" || exit 1
+    just _up-local "${EXPANDED[@]}" || exit 1
     # A missing orin does not fail the master, but the vehicle interface lives there.
     if [[ "${GOLFCART_USE_ORIN:-1}" == "1" ]]; then
-        "${ON_ORIN}" env GOLFCART_AUTOWARE_VERSION="${AW_VER}" just _up-local "${EXPANDED[@]}" \
+        "${ON_ORIN}" just _up-local "${EXPANDED[@]}" \
             || echo "WARNING: could not start the orin - continuing without it; no vehicle interface, the cart cannot be driven" >&2
     fi
     if [[ "${RVIZ}" == "1" ]]; then
@@ -325,9 +323,7 @@ _rviz-desktop:
 # reach the unit through .golfcart-launch.args (gitignored), rewritten on EVERY
 # start (empty when there are none), so no flag outlives the start that asked
 # for it. launch_unit_exec.sh reads it and adds the host-derived args. The
-# Autoware version reaches it the same way, in .golfcart-launch.env, which
-# launch_unit_exec.sh reads before scripts/env.sh: `up` passes it as
-# GOLFCART_AUTOWARE_VERSION, and without one this host's own selection is used.
+# Autoware release is the checkout's (versions.yaml), read by the unit itself.
 [private]
 [positional-arguments]
 _up-local *ARGS:
@@ -335,12 +331,10 @@ _up-local *ARGS:
     set -uo pipefail
     REPO={{justfile_directory()}}
     "${REPO}/scripts/rmw/ensure.sh" || exit 2
-    AW_VER=$(bash -c '. "$1/scripts/autoware_version.sh" >/dev/null && printf %s "$GOLFCART_AUTOWARE_VERSION"' _ "${REPO}") || exit 2
-    "${REPO}/scripts/multi_machine/version_check.sh" "${AW_VER}" || exit 2
-    export GOLFCART_AUTOWARE_VERSION="${AW_VER}"
-    ENV_FILE="${REPO}/.golfcart-launch.env"
-    printf '# written by just _up-local on every start; read by launch_unit_exec.sh\nGOLFCART_AUTOWARE_VERSION=%s\n' \
-        "${AW_VER}" > "${ENV_FILE}.tmp" && mv "${ENV_FILE}.tmp" "${ENV_FILE}" || exit 2
+    "${REPO}/scripts/multi_machine/version_check.sh" || exit 2
+    GOLFCART_REPO_ROOT="${REPO}" . "${REPO}/scripts/autoware_version.sh" || exit 2
+    # Retired: .golfcart-launch.env carried a per-start Autoware version.
+    rm -f "${REPO}/.golfcart-launch.env"
     python3 "${REPO}/scripts/launch/args.py" --quiet --no-data-path --write "${REPO}/.golfcart-launch.args" "$@" || exit 2
     # Show what the unit will run: the same call launch_unit_exec.sh makes, with
     # the role the installer's drop-in gives the unit.
@@ -358,7 +352,7 @@ _up-local *ARGS:
         echo "Not installed yet?  just service install <role>" >&2
         exit 1
     fi
-    echo "$(hostname): launch $(systemctl --user is-active golfcart-launch.service) (Autoware ${AW_VER})"
+    echo "$(hostname): launch $(systemctl --user is-active golfcart-launch.service) (Autoware ${GOLFCART_AUTOWARE_VERSION})"
 
 # This host's unit only; `down` runs it here and on the orin.
 [private]

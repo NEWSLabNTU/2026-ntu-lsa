@@ -12,7 +12,7 @@ TWIN_SWB=${TWIN_SWB:-$HOME/repos/scenario-world-bridge}
 TWIN_DOMAIN=${TWIN_DOMAIN:-1}
 TWIN_DISPLAY=${TWIN_DISPLAY-${DISPLAY:-}}
 TWIN_GPU=${TWIN_GPU:-0}
-AUTOWARE_DATA=${AUTOWARE_DATA:-$GOLFCART_DATA_PATH}  # data/autoware_data-<ver>
+AUTOWARE_DATA=${AUTOWARE_DATA:-$GOLFCART_DATA_PATH}  # data/autoware_data
 SWB_URL=https://github.com/NEWSLabNTU/scenario-world-bridge.git
 AUTOWARE=${GOLFCART_AUTOWARE_PREFIX}
 run="$root/log/twin"
@@ -176,9 +176,7 @@ doctor() {
     [ -n "${SWB_VEHICLE_USD:-}" ] && [ -d "$SWB_VEHICLE_USD/walkers" ] && ok "NPC assets ($SWB_VEHICLE_USD)" \
         || no "NPC assets at SWB_VEHICLE_USD=${SWB_VEHICLE_USD:-unset} (vehicles and walkers)" \
               "swb's Isaac asset set, carla-usd/vehicles (swb docs/design/isaac-assets.md)"
-    # 1.5.0's layout, then 2.1.0's (lidar_centerpoint/<model>/pts_backbone_neck_head.onnx)
-    { [ -e "$AUTOWARE_DATA/lidar_centerpoint/pts_backbone_neck_head_centerpoint_tiny.onnx" ] \
-      || [ -e "$AUTOWARE_DATA/lidar_centerpoint/tiny/pts_backbone_neck_head.onnx" ]; } \
+    [ -e "$AUTOWARE_DATA/lidar_centerpoint/tiny/pts_backbone_neck_head.onnx" ] \
         && ok "CenterPoint tiny ($AUTOWARE_DATA)" \
         || no "CenterPoint tiny in AUTOWARE_DATA=$AUTOWARE_DATA" "Autoware's model download (just setup), or point AUTOWARE_DATA at a copy"
     [ -n "${AUTOWARE_TENSORRT_LIB:-}" ] && [ -d "$AUTOWARE_TENSORRT_LIB" ] && ok "TensorRT 10.8 ($AUTOWARE_TENSORRT_LIB)" \

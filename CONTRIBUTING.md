@@ -11,8 +11,8 @@
 
 A submodule's branch is chosen by what its **source** has to follow, not by
 what it links. Most Autoware message types are stable across releases, so a
-package that only uses them shares one source and is rebuilt per Autoware
-version (`config/autoware-version`).
+package that only uses them shares one source and is rebuilt when the
+project moves to another Autoware release (`versions.yaml`).
 
 | Class | Line | When |
 |---|---|---|

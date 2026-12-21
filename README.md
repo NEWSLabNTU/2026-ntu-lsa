@@ -1,7 +1,8 @@
 # Golf Cart Autonomous Driving
 
 Autonomous driving for an electric golf cart, built on
-[Autoware](https://github.com/autowarefoundation/autoware) 1.5.0 and ROS 2 Humble.
+[Autoware](https://github.com/autowarefoundation/autoware) 2.1.0 and ROS 2 Humble
+(the release is named once, in `versions.yaml`).
 The cart localizes against a point cloud map (NDT), plans along a Lanelet2 map,
 and drives through a Turing Drive vehicle control unit (VCU) over CAN.
 

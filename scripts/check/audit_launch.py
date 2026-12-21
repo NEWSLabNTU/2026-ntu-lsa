@@ -37,6 +37,21 @@ from collections import defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) + "/"
 
+
+def autoware_prefix():
+    """/opt/autoware/<ver> for the release in versions.yaml.
+
+    From the environment when scripts/env.sh was sourced, else asked of
+    scripts/autoware_version.sh, which is the one reader of versions.yaml.
+    """
+    if os.environ.get("GOLFCART_AUTOWARE_PREFIX"):
+        return os.environ["GOLFCART_AUTOWARE_PREFIX"]
+    import subprocess
+    return subprocess.run(
+        ["bash", "-c", '. "$1" && printf %s "$GOLFCART_AUTOWARE_PREFIX"',
+         "_", ROOT + "scripts/autoware_version.sh"],
+        capture_output=True, text=True, check=True).stdout
+
 OWNED = [
     "src/launcher/golfcart_launch/launch/**/*.launch.xml",
     "src/launcher/golfcart_launch/launch/**/*.launch.yaml",
@@ -70,12 +85,9 @@ _share_cache = {}
 def share_dir(pkg):
     if pkg in _share_cache:
         return _share_cache[pkg]
-    # The selected Autoware and its workspace (scripts/autoware_version.sh).
-    version = os.environ.get("GOLFCART_AUTOWARE_VERSION", "1.5.0")
-    install = os.environ.get("GOLFCART_INSTALL_DIR", ROOT + "install-" + version)
-    if not os.path.isdir(install) and version == "1.5.0":
-        install = ROOT + "install"
-    prefix = os.environ.get("GOLFCART_AUTOWARE_PREFIX", "/opt/autoware/" + version)
+    # The workspace and the project's Autoware (scripts/autoware_version.sh).
+    install = os.environ.get("GOLFCART_INSTALL_DIR", ROOT + "install")
+    prefix = autoware_prefix()
     for base in (install, prefix, "/opt/ros/humble"):
         candidate = os.path.join(base, pkg, "share", pkg)
         if os.path.isdir(candidate):

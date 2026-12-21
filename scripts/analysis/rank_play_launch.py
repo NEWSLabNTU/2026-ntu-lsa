@@ -27,13 +27,20 @@ import os
 import statistics as st
 import sys
 
-AMENT_PREFIX = os.environ.get(
-    "AMENT_PREFIX",
-    os.environ.get(
-        "GOLFCART_AUTOWARE_PREFIX",
-        "/opt/autoware/" + os.environ.get("GOLFCART_AUTOWARE_VERSION", "1.5.0"),
-    ),
-)
+def _autoware_prefix():
+    """/opt/autoware/<ver> for the release in versions.yaml (scripts/env.sh
+    exports it; otherwise asked of scripts/autoware_version.sh)."""
+    if os.environ.get("GOLFCART_AUTOWARE_PREFIX"):
+        return os.environ["GOLFCART_AUTOWARE_PREFIX"]
+    import subprocess
+    script = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                          "..", "autoware_version.sh")
+    return subprocess.run(
+        ["bash", "-c", '. "$1" && printf %s "$GOLFCART_AUTOWARE_PREFIX"', "_", script],
+        capture_output=True, text=True, check=True).stdout
+
+
+AMENT_PREFIX = os.environ.get("AMENT_PREFIX") or _autoware_prefix()
 COMPONENT_INDEX = os.path.join(
     AMENT_PREFIX, "share/ament_index/resource_index/rclcpp_components"
 )

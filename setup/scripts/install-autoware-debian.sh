@@ -1,10 +1,9 @@
 #!/usr/bin/env bash
-# install-autoware-debian.sh - install one Autoware release from the localrepo.
+# install-autoware-debian.sh - install the project's Autoware release from the localrepo.
 #
-#   install-autoware-debian.sh [VERSION] [--dry-run] [--force] [--reinstall]
+#   install-autoware-debian.sh [--dry-run] [--force] [--reinstall]
 #
-# VERSION is X.Y.Z (default: the selected one, scripts/autoware_version.sh).
-# The release, deb name and sha256 come from the catalogue, versions.yaml, via
+# The release, deb name and sha256 come from versions.yaml (autoware:), via
 # setup/golfcart_setup/autoware.py; nothing about a release is written here.
 #
 #   --dry-run    print what would be downloaded and installed; no sudo, no
@@ -16,17 +15,17 @@
 #                the packages keep their version numbers between revisions and
 #                apt would otherwise keep the old ones.
 #
-# Several versions live side by side: every localrepo package is suffixed per
+# A release installed earlier stays: every localrepo package is suffixed per
 # version (autoware-full-2-1-0, /opt/autoware/2.1.0, ...), and from 1.5.0-3 on
-# no file is shared between versions. Installing one never removes another:
-# the apt plan is simulated first and refused if it would remove a package of
-# another Autoware version.
+# no file is shared between versions. Installing this one never removes
+# another: the apt plan is simulated first and refused if it would remove a
+# package of another Autoware version. Remove an old one with its own
+# /usr/share/autoware/<ver>/uninstall-autoware.sh.
 set -euo pipefail
 
 SCRIPT_DIR="$(dirname "$(readlink -f "$0")")"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
 
-VERSION=""
 DRY_RUN=0
 FORCE=0
 REINSTALL=0
@@ -36,14 +35,11 @@ for arg in "$@"; do
         --force) FORCE=1 ;;
         --reinstall) REINSTALL=1 ;;
         -h|--help) sed -n '2,22p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
-        -*) echo "unknown option: $arg" >&2; exit 2 ;;
-        *)
-            [ -z "$VERSION" ] || { echo "one VERSION only (got $VERSION and $arg)" >&2; exit 2; }
-            VERSION="$arg" ;;
+        *) echo "unknown argument: $arg (the release is versions.yaml's)" >&2; exit 2 ;;
     esac
 done
 
-CATALOGUE_OUT=$(python3 "${REPO_ROOT}/setup/golfcart_setup/autoware.py" shell ${VERSION:+"$VERSION"}) \
+CATALOGUE_OUT=$(python3 "${REPO_ROOT}/setup/golfcart_setup/autoware.py" shell) \
     || exit 2
 # AW_VERSION AW_RELEASE AW_DEB_RELEASE AW_SUFFIX AW_PLATFORM AW_DEB AW_SHA256 AW_URL
 # AW_LOCALREPO_PACKAGE AW_LOCALREPO_VERSION, all shell-quoted by autoware.py.

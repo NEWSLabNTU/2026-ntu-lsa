@@ -50,7 +50,6 @@ MARKER="${REPO_ROOT}/config/host"
 MARKER_REL="${MARKER#${REPO_ROOT}/}"
 inherited_uri="${CYCLONEDDS_URI:-}"
 
-_GOLFCART_DOCTOR_AW_ENV="${GOLFCART_AUTOWARE_VERSION:-}"
 if [ -f "${REPO_ROOT}/scripts/env.sh" ]; then
     # Resolve exactly the way a shell would, but quietly: this script reports
     # the outcome itself rather than echoing env.sh's banners.
@@ -115,18 +114,15 @@ fi
 # reverse holds for the ZENOH_* variables.
 ok "middleware: ${GOLFCART_RMW:-cyclonedds}  (config/runtime.conf)"
 
-# The Autoware version: both hosts must run the same one (DiagNodeStatus crosses
-# the link and changed between 1.5.0 and 2.1.0). Where it came from, and whether
-# this host can run it.
+# The Autoware release: the checkout's (versions.yaml). Both hosts must run the
+# same one (DiagNodeStatus crosses the link and changes between releases);
+# whether this host can run it.
 if [ -n "${GOLFCART_AUTOWARE_VERSION:-}" ]; then
-    aw_src="config/runtime.conf default"
-    if [ -n "${_GOLFCART_DOCTOR_AW_ENV:-}" ]; then aw_src="\$GOLFCART_AUTOWARE_VERSION"
-    elif [ -f "${REPO_ROOT}/config/autoware-version" ]; then aw_src="config/autoware-version"; fi
-    if [ -f "${GOLFCART_AUTOWARE_PREFIX}/setup.bash" ] && [ -f "${GOLFCART_INSTALL_DIR}/local_setup.bash" ]; then
-        ok "Autoware ${GOLFCART_AUTOWARE_VERSION}  (${aw_src}; ${GOLFCART_INSTALL_DIR#${REPO_ROOT}/}/ built)"
+    if "${REPO_ROOT}/scripts/multi_machine/version_check.sh" >/dev/null 2>&1; then
+        ok "Autoware ${GOLFCART_AUTOWARE_VERSION}  (versions.yaml; ${GOLFCART_INSTALL_DIR#${REPO_ROOT}/}/ built against it)"
     else
-        fail "Autoware ${GOLFCART_AUTOWARE_VERSION} (${aw_src}) cannot run here:"
-        "${REPO_ROOT}/scripts/multi_machine/version_check.sh" "${GOLFCART_AUTOWARE_VERSION}" 2>&1 \
+        fail "Autoware ${GOLFCART_AUTOWARE_VERSION} (versions.yaml) cannot run here:"
+        "${REPO_ROOT}/scripts/multi_machine/version_check.sh" 2>&1 \
             | sed 's/^/           /'
     fi
     info "model data: ${GOLFCART_DATA_PATH#${REPO_ROOT}/}"

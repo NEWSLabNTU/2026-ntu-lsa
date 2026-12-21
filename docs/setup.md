@@ -33,7 +33,7 @@ just build
 
 - writes `config/host` (`master` or `orin`), which tells every script which
   machine this is
-- selects the `vehicle` preset: ROS 2, Autoware 1.5.0, build tools, DDS settings,
+- selects the `vehicle` preset: ROS 2, Autoware (the release in `versions.yaml`), build tools, DDS settings,
   udev rules, CAN
 - adds the steps for that role: `chrony-master` on the master; `chrony-orin` and
   `orin-can0` on the orin

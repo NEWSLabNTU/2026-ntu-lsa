@@ -26,7 +26,7 @@ _golfcart_env_guard() {
     # it to just /opt/ros/humble, and skipping env.sh then builds against bare
     # ROS: every package fails on a missing autoware_cmake, autoware_*_msgs or
     # cuda_blackboard, none of which says "the environment was half sourced".
-    # The version to build against (scripts/autoware_version.sh).
+    # The Autoware release to build against (versions.yaml, via scripts/autoware_version.sh).
     # shellcheck source=scripts/autoware_version.sh
     GOLFCART_REPO_ROOT="${GOLFCART_REPO_ROOT:-$root}" . "${root}/scripts/autoware_version.sh"
     local prefix="${GOLFCART_AUTOWARE_PREFIX}"

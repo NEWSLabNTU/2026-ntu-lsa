@@ -36,7 +36,7 @@ import yaml
 from pxr import Sdf, Usd
 
 def nebula_vlp32():
-    """Nebula's VLP-32C calibration in the selected Autoware (any if unset).
+    """Nebula's VLP-32C calibration in the project's Autoware (any if unset).
 
     Nebula 1.2 (Autoware 2.1.0) moved it from nebula_decoders/calibration/velodyne/
     to nebula_velodyne_decoders/calibration/; the file itself did not change.
@@ -186,7 +186,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("out_dir")
     ap.add_argument("--vlp32-calibration", default=None,
-                    help="Nebula VLP32.yaml (default: the selected Autoware's)")
+                    help="Nebula VLP32.yaml (default: the project's Autoware's)")
     a = ap.parse_args()
     a.vlp32_calibration = a.vlp32_calibration or nebula_vlp32()
     os.makedirs(a.out_dir, exist_ok=True)

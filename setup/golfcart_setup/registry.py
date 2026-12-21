@@ -56,21 +56,18 @@ the rest of the repo does, so it becomes an ordinary step.
 
 from __future__ import annotations
 
-from .autoware import selected_version
+from .autoware import version as _autoware_version
 from .model import (
     DECLARED, HARDWARE_DIR, HOST_DIR, REPO_ROOT, SCRIPTS_DIR, Requires, Step,
 )
 
-# The Autoware version the version-bound steps install and prepare, as
-# scripts/autoware_version.sh resolves it (GOLFCART_AUTOWARE_VERSION, then
-# config/autoware-version, then config/runtime.conf). It is part of each such
-# step's argv, so it is in the step's digest: selecting another version shows
-# them as stale, which is right -- that version's packages, models and engines
-# are separate. Pick one for a run with
-#     GOLFCART_AUTOWARE_VERSION=2.1.0 ./setup.sh ...
-AUTOWARE_VERSION = selected_version()
+# The Autoware release the version-bound steps install and prepare:
+# autoware.version in versions.yaml, the one the project binds to. It is part of
+# each such step's argv or label, so it is in the step's digest: moving to
+# another release shows those steps as stale, which is right -- its packages,
+# models and engines are new.
+AUTOWARE_VERSION = _autoware_version()
 AUTOWARE_PREFIX = f"/opt/autoware/{AUTOWARE_VERSION}"
-_AW_ENV = ["env", f"GOLFCART_AUTOWARE_VERSION={AUTOWARE_VERSION}"]
 
 _S = lambda name: str(SCRIPTS_DIR / name)          # noqa: E731
 _BASH = lambda body: ["bash", "-euc", body]        # noqa: E731
@@ -106,7 +103,6 @@ fi
 """
 
 _REQUIRE_AUTOWARE = f"""
-export GOLFCART_AUTOWARE_VERSION={AUTOWARE_VERSION}
 if [[ ! -f {AUTOWARE_PREFIX}/setup.bash ]]; then
     echo "Autoware {AUTOWARE_VERSION} is not installed: {AUTOWARE_PREFIX}/setup.bash is missing." >&2
     echo "Run the autoware-debian step first, or let a full setup run reach it:" >&2
@@ -276,7 +272,7 @@ STEPS: list[Step] = [
             "version. Other installed versions are kept. Skip only to build "
             "Autoware from source instead.",
         group="Autoware",
-        run=[_S("install-autoware-debian.sh"), AUTOWARE_VERSION],
+        run=[_S("install-autoware-debian.sh")],
         inputs=(str(REPO_ROOT / "versions.yaml"),),
         requires=Requires(sudo=True),
         after=("ros2",),
@@ -285,12 +281,13 @@ STEPS: list[Step] = [
     Step(
         id="autoware-data",
         label=f"Writable Autoware {AUTOWARE_VERSION} data directory",
-        why=f"Downloads ~2.4 GB of models into data/autoware_data-{AUTOWARE_VERSION} "
+        why=f"Downloads ~2.4 GB of Autoware {AUTOWARE_VERSION} models into data/autoware_data "
             "with that version's autoware-download-models. TensorRT writes each "
             ".engine beside its .onnx, so the models must sit in a tree this "
             "user owns.",
         group="Autoware",
-        run=[*_AW_ENV, str(REPO_ROOT / "scripts" / "setup_autoware_data.sh")],
+        run=[str(REPO_ROOT / "scripts" / "setup_autoware_data.sh")],
+        inputs=(str(REPO_ROOT / "versions.yaml"),),
         after=("autoware-debian",),
         profiles=_on(*DEV),
     ),
@@ -403,9 +400,10 @@ STEPS: list[Step] = [
             "but not the per-user qt5ct config, so RViz drew stock Qt and the "
             "stock splash. Writes ~/.config/qt5ct/ (stylesheet + conf); no sudo.",
         group="Kernel and network",
-        run=[*_AW_ENV, str(REPO_ROOT / "scripts" / "rviz" / "install_theme.sh")],
+        run=[str(REPO_ROOT / "scripts" / "rviz" / "install_theme.sh")],
         profiles=_on(*DEV),
-        inputs=(str(REPO_ROOT / "scripts" / "rviz" / "install_theme.sh"),),
+        inputs=(str(REPO_ROOT / "scripts" / "rviz" / "install_theme.sh"),
+                str(REPO_ROOT / "versions.yaml")),
     ),
     Step(
         id="multicast-lo",

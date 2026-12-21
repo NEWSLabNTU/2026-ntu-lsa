@@ -4,7 +4,7 @@
 # The apt install ships it under /opt/autoware/<ver>/theme/ but leaves the
 # per-user half undone, so RViz started with QT_QPA_PLATFORMTHEME=qt5ct (as
 # autoware.launch.xml and scripts/rviz/rviz.sh do) finds no ~/.config/qt5ct and
-# draws stock Qt. This writes, for the selected Autoware version:
+# draws stock Qt. This writes, for the project's Autoware release:
 #   ~/.config/qt5ct/qss/autoware-<ver>.qss  the stylesheet, /icons_path -> that
 #                                           version's shipped icons
 #   ~/.config/qt5ct/qt5ct.conf              Fusion + dark palette + that stylesheet

@@ -1,15 +1,12 @@
-"""The Autoware version catalogue (versions.yaml) and the selected version.
+"""The Autoware release this project binds to (versions.yaml).
 
-    python3 setup/golfcart_setup/autoware.py selected
-    python3 setup/golfcart_setup/autoware.py list
-    python3 setup/golfcart_setup/autoware.py shell [VERSION] [--platform P]
+    python3 setup/golfcart_setup/autoware.py version
+    python3 setup/golfcart_setup/autoware.py shell [--platform P]
 
-`selected` prints the version this checkout builds and runs, as
-scripts/autoware_version.sh resolves it (GOLFCART_AUTOWARE_VERSION, then
-config/autoware-version, then config/runtime.conf). That shell file is the one
-rule; this module asks it rather than re-implementing it.
+`version` prints autoware.version, the one release, as scripts/autoware_version.sh
+exports it for every shell.
 
-`shell` prints one release's facts as shell assignments for
+`shell` prints the release's facts as shell assignments for
 setup/scripts/install-autoware-debian.sh to eval:
 
     AW_VERSION=2.1.0 AW_RELEASE=2.1.0-1 AW_SUFFIX=2-1-0 AW_PLATFORM=jetpack62
@@ -27,16 +24,13 @@ import os
 import platform as _platform
 import re
 import shlex
-import subprocess
 import sys
 from dataclasses import dataclass
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 CATALOGUE = REPO_ROOT / "versions.yaml"
-VERSION_SH = REPO_ROOT / "scripts" / "autoware_version.sh"
 RELEASE_URL = "https://github.com/NEWSLabNTU/autoware-localrepo/releases/download"
-FALLBACK_VERSION = "1.5.0"
 _VERSION_RE = re.compile(r"^\d+\.\d+\.\d+$")
 
 
@@ -148,30 +142,29 @@ class Release:
 
 
 def load(path: Path = CATALOGUE) -> dict:
+    """The `autoware:` entry, checked."""
     try:
         data = parse(path.read_text(), path.name)
     except OSError as e:
         raise CatalogueError(f"cannot read {path}: {e}") from e
-    versions = data.get("autoware")
-    if not isinstance(versions, dict) or not versions:
-        raise CatalogueError(f"{path.name}: no `autoware:` catalogue")
-    for ver, entry in versions.items():
-        if not _VERSION_RE.match(ver) or not isinstance(entry, dict):
-            raise CatalogueError(f"{path.name}: autoware.{ver}: not an X.Y.Z entry")
-        for k in ("release", "suffix", "platforms"):
-            if k not in entry:
-                raise CatalogueError(f"{path.name}: autoware.{ver} has no {k}")
-        if entry["suffix"] != ver.replace(".", "-"):
-            raise CatalogueError(f"{path.name}: autoware.{ver}.suffix should be "
-                                 f"{ver.replace('.', '-')}, is {entry['suffix']}")
-        if not entry["release"].startswith(ver + "-"):
-            raise CatalogueError(f"{path.name}: autoware.{ver}.release "
-                                 f"{entry['release']} is not a {ver} release")
-    return versions
+    entry = data.get("autoware")
+    if not isinstance(entry, dict) or not entry:
+        raise CatalogueError(f"{path.name}: no `autoware:` entry")
+    for k in ("version", "release", "platforms"):
+        if k not in entry:
+            raise CatalogueError(f"{path.name}: autoware has no {k}")
+    ver = entry["version"]
+    if not isinstance(ver, str) or not _VERSION_RE.match(ver):
+        raise CatalogueError(f"{path.name}: autoware.version {ver!r} is not X.Y.Z")
+    if not entry["release"].startswith(ver + "-"):
+        raise CatalogueError(f"{path.name}: autoware.release "
+                             f"{entry['release']} is not a {ver} release")
+    return entry
 
 
-def versions(path: Path = CATALOGUE) -> list[str]:
-    return sorted(load(path), key=lambda v: tuple(int(x) for x in v.split(".")))
+def version(path: Path = CATALOGUE) -> str:
+    """autoware.version: the release every script and step uses."""
+    return load(path)["version"]
 
 
 def detect_platform() -> str:
@@ -191,57 +184,33 @@ def detect_platform() -> str:
     raise CatalogueError(f"unsupported architecture {machine}")
 
 
-def release(version: str, platform: str | None = None,
-            path: Path = CATALOGUE) -> Release:
-    cat = load(path)
-    if version not in cat:
-        raise CatalogueError(f"Autoware {version} is not in {path.name}; "
-                             f"supported: {', '.join(versions(path))}")
-    entry = cat[version]
+def release(platform: str | None = None, path: Path = CATALOGUE) -> Release:
+    entry = load(path)
+    ver = entry["version"]
     plat = platform or detect_platform()
     asset = entry["platforms"].get(plat) if isinstance(entry["platforms"], dict) else None
     if not isinstance(asset, dict) or "deb" not in asset or "sha256" not in asset:
         have = ", ".join(entry["platforms"]) if isinstance(entry["platforms"], dict) else "-"
-        raise CatalogueError(f"Autoware {version} has no {plat} deb in {path.name} (have: {have})")
+        raise CatalogueError(f"Autoware {ver} has no {plat} deb in {path.name} (have: {have})")
     if not re.fullmatch(r"[0-9a-f]{64}", asset["sha256"]):
-        raise CatalogueError(f"autoware.{version}.platforms.{plat}.sha256 is not a sha256")
-    return Release(version=version, release=entry["release"], suffix=entry["suffix"],
+        raise CatalogueError(f"autoware.platforms.{plat}.sha256 is not a sha256")
+    return Release(version=ver, release=entry["release"], suffix=ver.replace(".", "-"),
                    platform=plat, deb=asset["deb"], sha256=asset["sha256"])
-
-
-def selected_version(env: dict | None = None) -> str:
-    """The version scripts/autoware_version.sh resolves, in a clean subshell."""
-    env = dict(os.environ if env is None else env)
-    try:
-        res = subprocess.run(
-            ["bash", "-c", '. "$1" >/dev/null && printf %s "$GOLFCART_AUTOWARE_VERSION"',
-             "_", str(VERSION_SH)],
-            capture_output=True, text=True, env=env, check=False, timeout=10,
-        )
-        ver = res.stdout.strip()
-    except (OSError, subprocess.TimeoutExpired):
-        ver = ""
-    return ver if _VERSION_RE.match(ver) else FALLBACK_VERSION
 
 
 def main(argv: list[str]) -> int:
     import argparse
     p = argparse.ArgumentParser(prog="autoware.py", description=__doc__.split("\n\n")[0])
     sub = p.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("selected", help="the version this checkout runs")
-    sub.add_parser("list", help="every version in the catalogue")
-    sh = sub.add_parser("shell", help="one release as shell assignments")
-    sh.add_argument("version", nargs="?", help="X.Y.Z (default: the selected one)")
+    sub.add_parser("version", help="the Autoware release this project runs")
+    sh = sub.add_parser("shell", help="the release as shell assignments")
     sh.add_argument("--platform", help="ubuntu2204 | jetpack62 (default: this machine)")
     args = p.parse_args(argv)
     try:
-        if args.cmd == "selected":
-            print(selected_version())
-        elif args.cmd == "list":
-            for v in versions():
-                print(v)
+        if args.cmd == "version":
+            print(version())
         else:
-            print(release(args.version or selected_version(), args.platform).shell(), end="")
+            print(release(args.platform).shell(), end="")
     except CatalogueError as e:
         print(f"autoware.py: {e}", file=sys.stderr)
         return 2

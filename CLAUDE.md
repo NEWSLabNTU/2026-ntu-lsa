@@ -3,8 +3,8 @@
 Guidance for Claude Code when working with this repository.
 
 ## Project Overview
-An autonomous golf cart on the Autoware 1.5.0 apt distribution (`autoware-full-1-5-0`,
-universe 0.48.0), ROS 2 Humble, two Jetson AGX Orins (JetPack 6.2). It drives
+An autonomous golf cart on the Autoware 2.1.0 apt distribution (`autoware-full-2-1-0`,
+universe 0.53.2), ROS 2 Humble, two Jetson AGX Orins (JetPack 6.2). It drives
 supervised autonomous laps indoors (Ming-Da basement) and is starting outdoor runs on
 the NTU campus; a 華夏科大 campus deployment is the eventual goal.
 [docs/hardware.md](docs/hardware.md) is the authoritative hardware picture.
@@ -1036,8 +1036,8 @@ described one under `book/`.
 - **Isaac ROS GXF libraries**: If `pose_source:=visual` or `pose_source:=isaac` fails with "libgxf_*.so not found", the GXF library paths are not in `LD_LIBRARY_PATH`. Re-source the setup files:
   ```bash
   source /opt/ros/humble/setup.bash
-  source /opt/autoware/1.5.0/setup.bash
-  source install/setup.bash
+  source scripts/env.sh   # sources the project's Autoware, then install/
+
   ```
   GXF libraries are located at `/opt/ros/humble/share/*/gxf/lib/` and should be added by Isaac ROS environment hooks.
 
@@ -1062,7 +1062,7 @@ described one under `book/`.
 
 ## Important Notes
 - **Target Platform**: Advantech Orin computer with JetPack 6.2
-- **Autoware Version**: 1.5.0, installed from apt under `/opt/autoware/1.5.0` (source workspace `/home/aeon/repos/autoware/1.5.0-ws`). Earlier revisions of this file said 2025.02; nothing by that name is installed.
+- **Autoware Version**: one release, `autoware.version` in `versions.yaml` (2.1.0 today), installed from apt under `/opt/autoware/<ver>`. Nothing else writes the version: `scripts/autoware_version.sh` reads it and exports `GOLFCART_AUTOWARE_VERSION`, `GOLFCART_AUTOWARE_PREFIX` and `GOLFCART_AUTOWARE_SUFFIX`, and scripts use those. There is no per-host or per-shell override. `just build` stamps `install/.autoware-version` and refuses a workspace built against another release (`just build --clean`); `just up` refuses if the orin's checkout names another release. Moving to a new release is an edit to `versions.yaml` plus the launch and code changes it needs, on a branch.
 - Always source ROS environment: `source /opt/ros/humble/setup.bash`
 - Requires ROS 2 Humble distribution
 - Built for Ubuntu 22.04 with NVIDIA GPU support
@@ -1159,10 +1159,10 @@ not preprocessed, see GPU section):
 ### First Run Behavior
 On first launch, TensorRT will compile ONNX models to optimized CUDA engines:
 - This process can take 10-30 minutes depending on hardware
-- Compiled engines are written beside the ONNX in `data/autoware_data-<ver>/` (gitignored, one per Autoware version)
+- Compiled engines are written beside the ONNX in `data/autoware_data/` (gitignored)
 - Key models:
-  - `lidar_centerpoint/pts_voxel_encoder_centerpoint_tiny.engine`
-  - `lidar_centerpoint/pts_backbone_neck_head_centerpoint_tiny.engine`
+  - `lidar_centerpoint/tiny/pts_voxel_encoder.engine`
+  - `lidar_centerpoint/tiny/pts_backbone_neck_head.engine`
   - Traffic light classifiers (if enabled)
 
 ### Engine packs in git (`just engines`)

@@ -87,12 +87,11 @@ def _read(path: str) -> str | None:
 
 
 def autoware_release() -> str | None:
-    """The selected Autoware version, if it is installed under /opt/autoware.
+    """The project's Autoware release, if it is installed under /opt/autoware.
 
-    scripts/autoware_version.sh owns the rule (GOLFCART_AUTOWARE_VERSION, then
-    config/autoware-version, then config/runtime.conf); asked in a subshell so
-    a pack is keyed by the version the stack would run, not by whichever
-    version happens to be installed.
+    scripts/autoware_version.sh reads it from versions.yaml; asked in a
+    subshell so a pack is keyed by the release the stack runs, not by whichever
+    release happens to be installed.
     """
     out = _run(["bash", "-c",
                 '. "$1" >/dev/null && printf %s "$GOLFCART_AUTOWARE_VERSION"',
@@ -495,7 +494,7 @@ def cmd_verify(args, info) -> int:
 
 
 def main(argv=None) -> int:
-    # The selected version's data/autoware_data-<ver>, as autoware_version.sh
+    # data/autoware_data, as autoware_version.sh
     # resolves it (a GOLFCART_DATA_PATH set by hand wins there too).
     resolved = _run(["bash", "-c", '. "$1" >/dev/null && printf %s "$GOLFCART_DATA_PATH"',
                      "_", str(REPO_ROOT / "scripts" / "autoware_version.sh")])
@@ -503,8 +502,8 @@ def main(argv=None) -> int:
                         or REPO_ROOT / "data" / "autoware_data")
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--data-dir", type=Path, default=default_data,
-                    help="Autoware data_path (default: the selected version's, "
-                         "data/autoware_data-<ver>)")
+                    help="Autoware data_path (default: "
+                         "data/autoware_data)")
     sub = ap.add_subparsers(dest="cmd", required=True)
     for name in ("key", "save", "list", "verify"):
         sub.add_parser(name)

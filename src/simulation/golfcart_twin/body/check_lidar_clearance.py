@@ -16,7 +16,7 @@ import make_body as mb
 
 
 def nebula_vlp32():
-    """Nebula's VLP-32C calibration in the selected Autoware (any if unset).
+    """Nebula's VLP-32C calibration in the project's Autoware (any if unset).
 
     Nebula 1.2 (Autoware 2.1.0) moved it from nebula_decoders/calibration/velodyne/
     to nebula_velodyne_decoders/calibration/; the file itself did not change.

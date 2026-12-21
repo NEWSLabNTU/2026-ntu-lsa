@@ -125,9 +125,9 @@ fi
 
 # ── Daemon started under another Autoware version ───────────────────────────
 # Same symptom family, other cause: a daemon keeps the AMENT_PREFIX_PATH it
-# started with, so after switching GOLFCART_AUTOWARE_VERSION it still answers
-# from the other version's packages and message types. Stop it; the next CLI
-# call respawns one from this shell.
+# started with, so after the checkout moves to another release it still answers
+# from the old release's packages and message types. Stop it; the next CLI call
+# respawns one from this shell.
 if declare -F golfcart_daemon_autoware >/dev/null 2>&1 && [ -n "${GOLFCART_AUTOWARE_VERSION:-}" ]; then
     for have_aw in $(golfcart_daemon_autoware); do
         [ "${have_aw}" = none ] && continue

@@ -21,8 +21,8 @@ differently each time:
    arguments, not environment: the launch files take no env fallback for them.
 
 3. Model data. ``data_path:=`` is prepended with ``$GOLFCART_DATA_PATH`` as
-   scripts/autoware_version.sh resolves it (data/autoware_data-<ver> for the
-   selected Autoware), unless the caller passed ``data_path:=`` or
+   scripts/autoware_version.sh resolves it (data/autoware_data for the
+   project's Autoware), unless the caller passed ``data_path:=`` or
    ``--no-data-path``. The launch files' own defaults are only for a launch
    that bypasses this script. ``just up`` expands with ``--no-data-path``:
    its list goes to the orin as well, whose checkout has its own path, and
@@ -136,7 +136,7 @@ def configured_host():
 
 
 def data_path():
-    """GOLFCART_DATA_PATH for the selected Autoware version.
+    """GOLFCART_DATA_PATH for the project's Autoware release.
 
     Asked of scripts/autoware_version.sh, which keeps a value set by hand and
     re-derives one made for another version; the environment alone could be
