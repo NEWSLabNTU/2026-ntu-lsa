@@ -1,4 +1,4 @@
-# NEWSLab's golf cart (NEWSLabNTU/2026-golf-cart): the cart with its cargo box, roof lidar and
+# NEWSLab's golf cart (NEWSLabNTU/2026-ntu-lsa): the cart with its cargo box, roof lidar and
 # front sensor deck, for the NTU twin demo on Isaac Sim (golf cart Phase 10).
 #
 # The cart runs its OWN Autoware (golfcart_launch); this spec gives the simulator the car and

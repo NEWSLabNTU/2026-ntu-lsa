@@ -14,7 +14,7 @@ Before you start, each machine needs:
 On the master:
 
 ```bash
-git clone --recurse-submodules https://github.com/NEWSLabNTU/2026-golf-cart.git
+git clone --recurse-submodules https://github.com/NEWSLabNTU/2026-ntu-lsa.git 2026-golf-cart
 cd 2026-golf-cart
 ./setup.sh --role master
 just build
@@ -23,7 +23,7 @@ just build
 On the orin, the same, with the other role:
 
 ```bash
-git clone --recurse-submodules https://github.com/NEWSLabNTU/2026-golf-cart.git
+git clone --recurse-submodules https://github.com/NEWSLabNTU/2026-ntu-lsa.git 2026-golf-cart
 cd 2026-golf-cart
 ./setup.sh --role orin
 just build
